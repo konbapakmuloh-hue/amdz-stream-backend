@@ -1,11 +1,18 @@
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Serve Staff Control Center dashboard (index.html)
+const DASHBOARD_HTML = path.join(__dirname, 'index.html');
+app.get(['/', '/dashboard'], (_req, res) => {
+    res.sendFile(DASHBOARD_HTML);
+});
 
 const AUTH_TOKEN = process.env.AUTH_TOKEN;
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
