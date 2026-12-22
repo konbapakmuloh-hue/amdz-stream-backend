@@ -3,123 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AmdzStream — Staff Control Center</title>
-  <meta name="description" content="Dashboard administrasi dan moderasi AmdzStream untuk role Developer, Admin, dan Moderator." />
+  <title>AmdzStream — Developer Control Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #09090d;
-      --surface: #121218;
-      --surface-2: #191923;
-      --surface-3: #222230;
-      --border: #272738;
-      --text: #f5f5fa;
-      --muted: #9a9ab0;
-      --accent: #f8c4da;
-      --accent-ink: #1a0b12;
-      --gold: #f5c451;
-      --ruby: #fb7185;
-      --teal: #2dd4bf;
-      --success: #4ade80;
-      --danger: #fb7185;
-      --warning: #fbbf24;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #080a0d;
+      --bg-grid: rgba(148, 163, 184, 0.04);
+      --surface: #101318;
+      --surface-elevated: #151921;
+      --surface-inset: #0b0e12;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f8;
+      --text-soft: #9aa5b5;
+      --muted: #667285;
+      --dev-gold: #f5b74c;
+      --dev-amber: #d97706;
+      --dev-soft: rgba(245, 183, 76, 0.14);
+      --admin-cyan: #38bdf8;
+      --admin-soft: rgba(56, 189, 248, 0.13);
+      --mod-emerald: #34d399;
+      --mod-soft: rgba(52, 211, 153, 0.13);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --warn: #fb923c;
+      --warn-soft: rgba(251, 146, 60, 0.13);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+
     html, body {
-      background: var(--bg);
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 8% -10%, rgba(245, 183, 76, 0.08), transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 0%, rgba(56, 189, 248, 0.06), transparent 55%),
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       color: var(--text);
-      font-family: var(--font);
-      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Focus visibility */
+    :is(button, a, input, select, textarea):focus-visible {
+      outline: 2px solid var(--dev-gold);
+      outline-offset: 2px;
     }
-    a { color: var(--accent); text-decoration: none; }
 
     /* Animated Prestige Role Badges */
     @keyframes badgeSheen {
-      0% { transform: translateX(-140%) skewX(-22deg); }
-      100% { transform: translateX(260%) skewX(-22deg); }
+      0% { transform: translateX(-140%) skewX(-24deg); }
+      45%, 100% { transform: translateX(220%) skewX(-24deg); }
     }
-    @keyframes badgePulseDev {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.35), 0 2px 10px rgba(220, 38, 38, 0.25); }
-      50% { box-shadow: 0 0 14px 2px rgba(255, 215, 0, 0.55), 0 2px 14px rgba(220, 38, 38, 0.45); }
+    @keyframes devAura {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(245, 183, 76, 0.45), 0 0 12px rgba(245, 183, 76, 0.22); }
+      50% { box-shadow: 0 0 0 1px rgba(245, 183, 76, 0.8), 0 0 18px rgba(245, 183, 76, 0.36); }
     }
-    @keyframes badgePulseAdmin {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.3); }
-      50% { box-shadow: 0 0 12px 1px rgba(225, 29, 72, 0.5); }
+    @keyframes adminAura {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.38), 0 0 10px rgba(56, 189, 248, 0.16); }
+      50% { box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.65), 0 0 15px rgba(56, 189, 248, 0.28); }
     }
-    @keyframes badgePulseMod {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.28); }
-      50% { box-shadow: 0 0 10px 1px rgba(13, 148, 136, 0.48); }
+    @keyframes modAura {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.34), 0 0 8px rgba(52, 211, 153, 0.14); }
+      50% { box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.58), 0 0 13px rgba(52, 211, 153, 0.24); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
     }
 
     .role-badge {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 10px;
-      font-weight: 800;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      overflow: hidden;
       white-space: nowrap;
-      border: 1px solid transparent;
+      overflow: hidden;
       vertical-align: middle;
     }
-    .role-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .role-badge svg { width: 11px; height: 11px; flex-shrink: 0; }
     .role-badge::after {
-      content: '';
+      content: "";
       position: absolute;
       inset: 0;
       width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.52), transparent);
-      animation: badgeSheen 2.4s linear infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: translateX(-140%) skewX(-24deg);
       pointer-events: none;
     }
-    .role-badge.role-dev {
-      background: linear-gradient(125deg, #92400e, #f59e0b, #dc2626);
-      border-color: #ffe066;
-      color: #fffbeb;
-      animation: badgePulseDev 2.2s ease-in-out infinite;
+    .role-dev {
+      background: linear-gradient(135deg, #271b07 0%, #4b310a 48%, #221706 100%);
+      color: #fde3a4;
+      animation: devAura 3.2s ease-in-out infinite;
     }
-    .role-badge.role-dev::after { animation-duration: 1.9s; }
-    .role-badge.role-admin {
-      background: linear-gradient(125deg, #9f1239, #e11d48, #fb7185);
-      border-color: #fda4af;
-      color: #fff1f2;
-      animation: badgePulseAdmin 2.5s ease-in-out infinite;
-    }
-    .role-badge.role-mod {
-      background: linear-gradient(125deg, #065f46, #0d9488, #0891b2);
-      border-color: #5eead4;
-      color: #ecfeff;
-      animation: badgePulseMod 2.8s ease-in-out infinite;
-    }
-    .role-badge.role-member {
-      background: var(--surface-3);
-      border-color: var(--border);
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .role-badge.role-member::after { display: none; }
+    .role-dev svg { color: var(--dev-gold); }
+    .role-dev::after { animation: badgeSheen 3.6s ease-in-out infinite; }
 
-    /* Layout Helpers */
-    .hidden { display: none !important; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .role-admin {
+      background: linear-gradient(135deg, #072133 0%, #0d3a57 50%, #071c2b 100%);
+      color: #bae6fd;
+      animation: adminAura 3.8s ease-in-out infinite;
+    }
+    .role-admin svg { color: var(--admin-cyan); }
+    .role-admin::after { animation: badgeSheen 4.4s ease-in-out infinite; }
+
+    .role-mod {
+      background: linear-gradient(135deg, #06251c 0%, #0c4232 50%, #062018 100%);
+      color: #a7f3d0;
+      animation: modAura 4.2s ease-in-out infinite;
+    }
+    .role-mod svg { color: var(--mod-emerald); }
+    .role-mod::after { animation: badgeSheen 5s ease-in-out infinite; }
+
+    .role-member {
+      background: rgba(148, 163, 184, 0.09);
+      color: #a1acbd;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .role-member::after { display: none; }
 
     /* Buttons & Inputs */
     .btn {
@@ -127,74 +156,124 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface-elevated);
       color: var(--text);
+      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease, color 0.16s ease;
+      white-space: nowrap;
     }
-    .btn:hover:not(:disabled) { background: var(--surface-3); border-color: #3a3a50; }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:hover:not(:disabled) {
+      background: #1c222d;
+      border-color: var(--border-strong);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: var(--radius-sm); }
     .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #f5b74c 0%, #d98218 100%);
+      border-color: rgba(245, 183, 76, 0.6);
+      color: #151005;
       font-weight: 700;
     }
-    .btn-primary:hover:not(:disabled) { background: #ffd4e6; border-color: #ffd4e6; }
-    .btn-danger {
-      background: rgba(251, 113, 133, 0.14);
-      border-color: rgba(251, 113, 133, 0.4);
-      color: var(--danger);
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fbca6b 0%, #e69123 100%);
+      border-color: #fde3a4;
     }
-    .btn-danger:hover:not(:disabled) { background: rgba(251, 113, 133, 0.24); }
-    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(244, 63, 94, 0.34);
+      color: #fda4af;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: rgba(244, 63, 94, 0.6);
+    }
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(251, 146, 60, 0.32);
+      color: #fdba74;
+    }
+    .btn-warn:hover:not(:disabled) {
+      background: rgba(251, 146, 60, 0.22);
+      border-color: rgba(251, 146, 60, 0.56);
+    }
+    .btn-ok {
+      background: var(--ok-soft);
+      border-color: rgba(16, 185, 129, 0.34);
+      color: #6ee7b7;
+    }
+    .btn-ok:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-soft);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: transparent;
+    }
 
     .input, .select, .textarea {
       width: 100%;
-      background: var(--surface-2);
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 13px;
+      background: var(--surface-inset);
       color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .input::placeholder, .textarea::placeholder { color: var(--muted); }
+    .input:focus, .select:focus, .textarea:focus {
       outline: none;
-      transition: border-color 0.15s ease;
+      border-color: rgba(245, 183, 76, 0.65);
+      box-shadow: 0 0 0 3px rgba(245, 183, 76, 0.12);
     }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
-    .textarea { resize: vertical; min-height: 68px; }
-    .field-label {
-      display: block;
-      font-size: 12px;
+    .select-compact {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
       font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
+      border-radius: var(--radius-sm);
+      background: #0d1117;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      cursor: pointer;
     }
+    .select-compact:disabled { opacity: 0.5; cursor: not-allowed; }
+    .textarea { min-height: 76px; resize: vertical; }
 
-    /* Auth Gate */
-    .auth-wrapper {
+    /* Auth View */
+    .auth-shell {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        radial-gradient(ellipse 65% 45% at 50% -10%, rgba(248, 196, 218, 0.11), transparent 70%),
-        var(--bg);
     }
     .auth-card {
       width: 100%;
       max-width: 440px;
-      background: var(--surface);
+      background: rgba(16, 19, 24, 0.94);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(18px);
     }
     .brand-row {
       display: flex;
@@ -203,573 +282,1124 @@
       margin-bottom: 18px;
     }
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2b1d26, #1b1b24);
-      border: 1px solid rgba(248, 196, 218, 0.35);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #271b07 0%, #4d320b 100%);
+      border: 1px solid rgba(245, 183, 76, 0.45);
       display: grid;
       place-items: center;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 18px;
+      color: var(--dev-gold);
+      box-shadow: 0 0 18px rgba(245, 183, 76, 0.16);
+      flex-shrink: 0;
     }
-    .auth-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .auth-sub { font-size: 13px; color: var(--muted); }
-    .stack { display: flex; flex-direction: column; gap: 14px; }
-    .error-box {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      color: var(--danger);
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .lock-banner {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 13px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 183, 76, 0.08);
+      border: 1px solid rgba(245, 183, 76, 0.28);
+      color: #f6dca1;
       font-size: 12.5px;
+      line-height: 1.45;
     }
-    details.cfg {
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-    details.cfg summary {
+    .lock-banner svg { width: 16px; height: 16px; color: var(--dev-gold); flex-shrink: 0; margin-top: 2px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .field-hint { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    .alert-error {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fecdd3;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
 
-    /* Topbar */
+    details.cfg-details {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    details.cfg-details summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      user-select: none;
+    }
+    details.cfg-details summary:hover { color: var(--text-soft); }
+
+    /* Main Shell */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(9, 9, 13, 0.88);
-      backdrop-filter: blur(12px);
+      z-index: 40;
+      background: rgba(8, 10, 13, 0.86);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
+      gap: 14px;
     }
-    .staff-pill {
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .topbar-brand .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+    .topbar-brand .brand-mark svg { width: 17px; height: 17px; }
+    .topbar-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topbar-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .console-pill {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(245, 183, 76, 0.14);
+      border: 1px solid rgba(245, 183, 76, 0.32);
+      color: var(--dev-gold);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 12px;
-      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .me-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 10px 5px 5px;
+      border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
     }
+    .me-info { display: flex; flex-direction: column; line-height: 1.2; }
+    .me-top { display: flex; align-items: center; gap: 6px; }
+    .me-name { font-size: 12.5px; font-weight: 700; }
+    .me-meta { font-size: 10.5px; color: var(--muted); font-family: var(--font-mono); }
+
     .avatar {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
-      background: var(--surface-3);
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d2430, #12161d);
+      border: 1px solid var(--border-strong);
       display: grid;
       place-items: center;
+      font-weight: 800;
       font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
+      color: var(--text);
       overflow: hidden;
       flex-shrink: 0;
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar.round { border-radius: 999px; width: 30px; height: 30px; font-size: 12px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Stats Strip */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 22px 0;
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
     }
-    .stat-card {
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
     }
-    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 26px; font-weight: 800; font-family: var(--mono); margin-top: 4px; letter-spacing: -0.02em; }
-    .stat-val.gold { color: var(--gold); }
-    .stat-val.ruby { color: var(--ruby); }
-    .stat-val.teal { color: var(--teal); }
-    .stat-val.accent { color: var(--accent); }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--kpi-accent, rgba(255, 255, 255, 0.14));
+      opacity: 0.75;
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-head svg { width: 15px; height: 15px; color: var(--muted); }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); }
 
     /* Tabs */
-    .tabs {
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tabs-group {
       display: inline-flex;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 14px;
+      gap: 4px;
+      padding: 4px;
       background: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-width: 100%;
     }
     .tab-btn {
-      padding: 9px 18px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--text-soft);
+      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
     }
+    .tab-btn:hover { color: var(--text); }
     .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: #1b212b;
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(245, 183, 76, 0.28);
+    }
+    .tab-btn svg { width: 15px; height: 15px; }
+    .tab-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 700;
+      background: rgba(251, 146, 60, 0.18);
+      color: #fdba74;
     }
 
     /* Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 28px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
     }
-    .toolbar {
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .panel-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Toolbar & Pills */
+    .toolbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
+      background: rgba(11, 14, 18, 0.55);
     }
-    .toolbar .input { flex: 1; min-width: 210px; }
-    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-pill {
-      padding: 7px 12px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
       color: var(--muted);
+      pointer-events: none;
+    }
+    .search-wrap .input { padding-left: 34px; }
+
+    .pill-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-inset);
+      color: var(--text-soft);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
     .filter-pill.active {
-      background: rgba(248, 196, 218, 0.16);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--dev-soft);
+      border-color: rgba(245, 183, 76, 0.45);
+      color: #fde3a4;
     }
 
-    /* Notice Banner */
-    .notice {
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 14px;
+    /* Users Desktop Table */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
     }
-
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th {
+    .data-table th {
       text-align: left;
-      padding: 10px 12px;
-      color: var(--muted);
+      padding: 11px 16px;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      color: var(--muted);
+      background: rgba(11, 14, 18, 0.65);
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    td {
-      padding: 12px;
-      border-bottom: 1px solid rgba(39, 39, 56, 0.55);
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       vertical-align: middle;
     }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
-    .user-cell { display: flex; align-items: center; gap: 10px; }
-    .mono { font-family: var(--mono); font-size: 12px; }
-    .status-chip {
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover { background: rgba(255, 255, 255, 0.024); }
+
+    .user-cell { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .user-name-line { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13.5px; }
+    .user-sub { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+    .role-cell { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+
+    .status-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+    .status-pill {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 2px 8px;
-      border-radius: 99px;
+      border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
     }
-    .status-ok { background: rgba(74, 222, 128, 0.12); color: var(--success); }
-    .status-ban { background: rgba(251, 113, 133, 0.16); color: var(--danger); }
-    .status-hide { background: rgba(251, 191, 36, 0.14); color: var(--warning); }
+    .status-ok { background: var(--ok-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .status-hidden { background: var(--warn-soft); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.28); }
+    .status-banned { background: var(--danger-soft); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .actions-cell { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 
-    /* Chat Stream */
-    .chat-stream {
+    /* Mobile Cards */
+    .mobile-cards { display: none; padding: 12px; gap: 10px; flex-direction: column; }
+    .user-card-m {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      gap: 11px;
+    }
+    .ucm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ucm-stats {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      max-height: 540px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: var(--radius-sm);
+    }
+    .ucm-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Leaderboard Live Tab */
+    .lb-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .lb-list { display: flex; flex-direction: column; }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-rank {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+    }
+    .lb-rank.r1 { background: rgba(245, 183, 76, 0.18); color: #fde3a4; border: 1px solid rgba(245, 183, 76, 0.45); }
+    .lb-rank.r2 { background: rgba(203, 213, 225, 0.16); color: #e2e8f0; border: 1px solid rgba(203, 213, 225, 0.35); }
+    .lb-rank.r3 { background: rgba(217, 119, 6, 0.18); color: #fdba74; border: 1px solid rgba(217, 119, 6, 0.38); }
+    .lb-body { flex: 1; min-width: 0; }
+    .lb-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lb-score {
+      text-align: right;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+    }
+    .lb-xp { font-size: 14px; font-weight: 700; color: var(--dev-gold); }
+    .lb-lv { font-size: 11px; color: var(--text-soft); font-weight: 600; }
+
+    .hidden-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .hidden-row:last-child { border-bottom: none; }
+
+    .info-note {
+      margin: 12px 18px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: #bae6fd;
+      font-size: 12px;
+    }
+
+    /* Chat Moderation Tab */
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ok);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    .live-dot.paused { background: var(--muted); animation: none; }
+
+    .chat-wrap { position: relative; }
+    .chat-stream {
+      height: 460px;
       overflow-y: auto;
-      padding-right: 4px;
-      margin-bottom: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface-inset);
+    }
+    .chat-jump-btn {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 183, 76, 0.5);
+      background: rgba(16, 19, 24, 0.94);
+      color: #fde3a4;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      z-index: 5;
     }
     .chat-item {
       display: flex;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-2);
+      gap: 11px;
+      padding: 11px 13px;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      align-items: flex-start;
     }
     .chat-body { flex: 1; min-width: 0; }
     .chat-meta {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 4px;
     }
-    .chat-name { font-weight: 700; font-size: 13.5px; }
-    .chat-time { margin-left: auto; font-size: 11px; color: var(--muted); font-family: var(--mono); }
-    .chat-text { font-size: 13.5px; word-break: break-word; margin-top: 4px; }
+    .chat-name { font-weight: 700; font-size: 13px; }
+    .chat-time { font-size: 11px; color: var(--muted); font-family: var(--font-mono); margin-left: auto; }
     .chat-reply {
-      border-left: 3px solid var(--accent);
-      background: rgba(255,255,255,0.03);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      color: var(--muted);
+      padding: 5px 9px;
       margin-bottom: 6px;
+      border-left: 2px solid var(--dev-gold);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 6px 6px 0;
+      font-size: 11.5px;
+      color: var(--text-soft);
     }
+    .chat-anime {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 7px 10px;
+      max-width: 340px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 183, 76, 0.06);
+      border: 1px solid rgba(245, 183, 76, 0.2);
+    }
+    .chat-anime img { width: 38px; height: 52px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
     .chat-photo {
       margin-top: 8px;
-      max-width: 300px;
+      max-width: 280px;
       max-height: 220px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      cursor: zoom-in;
       display: block;
       object-fit: cover;
     }
-    .chat-anime {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: var(--surface-3);
-      border: 1px solid rgba(248, 196, 218, 0.25);
-      max-width: 360px;
-    }
-    .chat-anime img { width: 40px; height: 56px; border-radius: 6px; object-fit: cover; }
+    .chat-text { font-size: 13.5px; color: var(--text); white-space: pre-wrap; word-break: break-word; margin-top: 3px; }
 
-    /* Composer */
-    .composer {
+    .chat-composer {
+      padding: 14px 20px;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      background: var(--surface);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .composer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .photo-preview-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .photo-preview-bar img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
+    .composer-row { display: flex; align-items: center; gap: 8px; }
+    .composer-row .input { flex: 1; }
 
-    /* Modal */
+    /* Empty State */
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
+      z-index: 90;
+      background: rgba(3, 5, 8, 0.78);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
-    .modal {
+    .modal-card {
       width: 100%;
       max-width: 480px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.6);
-      max-height: 92vh;
-      overflow-y: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
     }
-    .modal-header {
+    .modal-card.compact { max-width: 400px; }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      gap: 10px;
     }
+    .modal-title { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .modal-body { padding: 18px 20px; max-height: 70vh; overflow-y: auto; }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: rgba(11, 14, 18, 0.45);
+    }
+
+    .edit-user-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+    }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Switch */
     .switch-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
       gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
     }
-    .switch-row input[type="checkbox"] {
+    .switch-title { font-size: 13px; font-weight: 600; }
+    .switch-sub { font-size: 11.5px; color: var(--muted); }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #222936;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
       width: 18px;
       height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
+      left: 2px;
+      top: 2px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      transition: transform 0.18s ease;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+    .switch input:checked + .slider { background: var(--dev-amber); border-color: var(--dev-gold); }
+    .switch input:checked + .slider.danger-on { background: var(--danger); border-color: #fb7185; }
+    .switch input:checked + .slider::before { transform: translateX(18px); background: #fff; }
+    .switch input:disabled + .slider { opacity: 0.4; cursor: not-allowed; }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      cursor: zoom-out;
+    }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 90;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: var(--surface-3);
-      border: 1px solid var(--accent);
-      color: var(--text);
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      max-width: 360px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: #141922;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #d1fae5;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: var(--shadow-lg);
     }
-    .toast.error { border-color: var(--danger); color: var(--danger); }
+    .toast.error {
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #ffe4e6;
+      background: #1f1116;
+    }
 
-    /* Lightbox */
-    .lightbox-img {
-      max-width: 92vw;
-      max-height: 88vh;
-      border-radius: 14px;
+    .confirm-preview {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-inset);
       border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin-top: 10px;
+      word-break: break-word;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lb-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .container { padding: 14px 12px 48px; }
+      .topbar-inner { padding: 10px 12px; }
+      .me-info { display: none; }
+      .me-chip { padding: 3px; }
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .chat-stream { height: 400px; padding: 12px; }
+      .chat-composer { padding: 12px; }
+      .composer-row { flex-wrap: wrap; }
+      .composer-row .input { flex: 1 1 100%; }
+      .kpi-value { font-size: 22px; }
+      .hide-xs { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- AUTH VIEW -->
-  <div id="authView" class="auth-wrapper">
+  <!-- AUTH GATE (STRICTLY DEVELOPER ONLY) -->
+  <section id="authView" class="auth-shell">
     <div class="auth-card">
       <div class="brand-row">
-        <div class="brand-mark">A</div>
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+        </div>
         <div>
-          <h1 class="auth-title">AmdzStream Staff</h1>
-          <p class="auth-sub">Control Center — Developer, Admin &amp; Moderator</p>
+          <h1 class="brand-title">AmdzStream</h1>
+          <div class="brand-sub">Developer Control Center</div>
         </div>
       </div>
 
-      <form id="loginForm" class="stack">
+      <div class="lock-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
         <div>
-          <label class="field-label" for="loginEmail">Email Akun Staff</label>
-          <input id="loginEmail" class="input" type="email" placeholder="nama@email.com" required />
+          <strong>Akses Eksklusif Developer.</strong> Dashboard ini dikunci khusus untuk akun role <code>DEV</code>. Admin, Moderator, dan Member tidak memiliki akses.
         </div>
-        <div>
+      </div>
+
+      <div id="authError" class="alert-error hidden" role="alert"></div>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="field">
+          <label class="field-label" for="loginEmail">Email Developer</label>
+          <input id="loginEmail" class="input" type="email" placeholder="developer@amdzstream.id" required autocomplete="email" />
+        </div>
+        <div class="field">
           <label class="field-label" for="loginPassword">Kata Sandi</label>
-          <input id="loginPassword" class="input" type="password" placeholder="••••••••" required />
+          <input id="loginPassword" class="input" type="password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
         </div>
-        <div id="authError" class="error-box hidden"></div>
-        <button id="loginBtn" type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
-          Masuk ke Dashboard
+        <button id="loginBtn" class="btn btn-primary" type="submit" style="width:100%; padding:11px; margin-top:4px;">
+          Masuk sebagai Developer
         </button>
       </form>
 
-      <details class="cfg">
-        <summary>Konfigurasi Supabase (opsional)</summary>
-        <div class="stack" style="margin-top:10px;">
-          <div>
+      <details class="cfg-details">
+        <summary>Konfigurasi Endpoint Supabase (Publik)</summary>
+        <div style="margin-top:12px;">
+          <div class="field">
             <label class="field-label" for="cfgUrl">Supabase URL</label>
-            <input id="cfgUrl" class="input mono" type="url" />
+            <input id="cfgUrl" class="input mono" type="url" style="font-size:12px;" />
           </div>
-          <div>
-            <label class="field-label" for="cfgAnon">Supabase Anon Key (Public)</label>
-            <input id="cfgAnon" class="input mono" type="text" />
+          <div class="field" style="margin-bottom:0;">
+            <label class="field-label" for="cfgAnon">Anon Publishable Key</label>
+            <input id="cfgAnon" class="input mono" type="text" style="font-size:12px;" />
           </div>
         </div>
       </details>
     </div>
-  </div>
+  </section>
 
-  <!-- DASHBOARD VIEW -->
+  <!-- AUTHENTICATED DEVELOPER SHELL -->
   <div id="appView" class="hidden">
     <header class="topbar">
-      <div class="container topbar-inner">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div class="brand-mark">A</div>
-          <div>
-            <div style="font-size:17px; font-weight:800; letter-spacing:-0.02em;">AmdzStream Staff</div>
-            <div style="font-size:11.5px; color:var(--muted);">Manajemen Akun &amp; Moderasi Obrolan Publik</div>
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+          </div>
+          <div class="topbar-title-wrap">
+            <span class="topbar-title">AmdzStream</span>
+            <span class="console-pill">DEV ONLY</span>
           </div>
         </div>
 
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div class="staff-pill">
-            <div id="meAvatar" class="avatar">A</div>
-            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-              <span id="meName" style="font-weight:700; font-size:13px;">Staff</span>
-              <span id="meUid" class="mono" style="color:var(--muted);">#1</span>
-              <span id="meRoleBadge"></span>
+        <div class="topbar-right">
+          <div class="me-chip">
+            <div id="meAvatar" class="avatar round">D</div>
+            <div class="me-info">
+              <div class="me-top">
+                <span id="meName" class="me-name">-</span>
+                <span id="meRoleBadge"></span>
+              </div>
+              <span id="meMeta" class="me-meta">#- · Lv.-</span>
             </div>
           </div>
-          <button id="refreshAllBtn" class="btn btn-sm" type="button">Refresh</button>
-          <button id="logoutBtn" class="btn btn-sm btn-danger" type="button">Keluar</button>
+          <button id="refreshAllBtn" class="btn btn-sm" type="button" title="Muat ulang semua data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <span class="hide-xs">Refresh</span>
+          </button>
+          <button id="logoutBtn" class="btn btn-sm btn-ghost" type="button">Keluar</button>
         </div>
       </div>
     </header>
 
     <main class="container">
-      <!-- KPI Stats -->
-      <section class="stats-grid" aria-label="Statistik Platform">
-        <div class="stat-card"><div class="stat-label">Total Akun</div><div id="statUsers" class="stat-val accent">-</div></div>
-        <div class="stat-card"><div class="stat-label">Developer</div><div id="statDevs" class="stat-val gold">-</div></div>
-        <div class="stat-card"><div class="stat-label">Admin</div><div id="statAdmins" class="stat-val ruby">-</div></div>
-        <div class="stat-card"><div class="stat-label">Moderator</div><div id="statMods" class="stat-val teal">-</div></div>
-        <div class="stat-card"><div class="stat-label">Diban</div><div id="statBanned" class="stat-val ruby">-</div></div>
-        <div class="stat-card"><div class="stat-label">Hidden LB</div><div id="statHidden" class="stat-val">-</div></div>
-        <div class="stat-card"><div class="stat-label">Pesan Chat</div><div id="statMessages" class="stat-val">-</div></div>
-        <div class="stat-card"><div class="stat-label">Katalog Anime</div><div id="statAnimes" class="stat-val">-</div></div>
+      <!-- KPI STRIP -->
+      <section class="kpi-grid" aria-label="Ringkasan Sistem">
+        <div class="kpi-card" style="--kpi-accent: var(--dev-gold);">
+          <div class="kpi-head">
+            <span>Total Akun</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div id="kpiUsers" class="kpi-value">0</div>
+          <div id="kpiRolesSub" class="kpi-sub">0 DEV · 0 ADMIN · 0 MOD</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--warn);">
+          <div class="kpi-head">
+            <span>Moderasi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </div>
+          <div id="kpiModeration" class="kpi-value">0</div>
+          <div id="kpiModerationSub" class="kpi-sub">0 Diban · 0 Hidden LB</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--admin-cyan);">
+          <div class="kpi-head">
+            <span>Pesan Chat</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div id="kpiMessages" class="kpi-value">0</div>
+          <div class="kpi-sub">Room 1 &amp; Room 2</div>
+        </div>
+        <div class="kpi-card" style="--kpi-accent: var(--mod-emerald);">
+          <div class="kpi-head">
+            <span>Katalog Anime</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <div id="kpiAnimes" class="kpi-value">0</div>
+          <div class="kpi-sub">Sinkron Supabase</div>
+        </div>
       </section>
 
-      <!-- Tabs -->
-      <div class="tabs">
-        <button id="tabUsersBtn" class="tab-btn active" type="button">Manajemen Akun</button>
-        <button id="tabChatBtn" class="tab-btn" type="button">Moderasi Public Chat</button>
+      <!-- TAB NAVIGATION -->
+      <div class="tabs-bar">
+        <nav class="tabs-group" role="tablist" aria-label="Menu Dashboard">
+          <button id="tabUsersBtn" class="tab-btn active" type="button" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Manajemen Akun
+          </button>
+          <button id="tabLeaderboardBtn" class="tab-btn" type="button" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"/></svg>
+            Leaderboard Live
+            <span id="hiddenTabBadge" class="tab-count hidden">0</span>
+          </button>
+          <button id="tabChatBtn" class="tab-btn" type="button" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            Moderasi Public Chat
+          </button>
+        </nav>
       </div>
 
-      <!-- TAB: USERS -->
+      <!-- TAB 1: MANAJEMEN AKUN -->
       <section id="tabUsersPanel" class="panel">
-        <div id="permNotice" class="notice"></div>
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Manajemen Akun &amp; Role</h2>
+            <p class="panel-desc">Ubah role secara instan (DEV / ADMIN / MOD / MEMBER), sembunyikan akun dari leaderboard, edit level, UID, dan status ban.</p>
+          </div>
+          <span id="usersCountLabel" class="mono" style="font-size:12px; color:var(--muted);">0 akun</span>
+        </div>
+
         <div class="toolbar">
-          <input id="userSearchInput" class="input" type="search" placeholder="Cari nama, username, #UID, atau email..." />
-          <div class="pill-group" id="roleFilterGroup">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="userSearchInput" class="input" type="search" placeholder="Cari nama, @username, #UID, atau email..." />
+          </div>
+
+          <div id="roleFilterGroup" class="pill-group" role="group" aria-label="Filter Role">
             <button class="filter-pill active" data-role="ALL" type="button">Semua</button>
             <button class="filter-pill" data-role="DEV" type="button">DEV</button>
             <button class="filter-pill" data-role="ADMIN" type="button">ADMIN</button>
             <button class="filter-pill" data-role="MOD" type="button">MOD</button>
             <button class="filter-pill" data-role="MEMBER" type="button">MEMBER</button>
           </div>
-          <select id="statusFilterSelect" class="select" style="width:auto; min-width:140px;">
-            <option value="ALL">Status: Semua</option>
-            <option value="ACTIVE">Aktif</option>
+
+          <select id="statusFilterSelect" class="select" style="width:auto; min-width:165px;">
+            <option value="ALL">Semua Status</option>
+            <option value="ACTIVE">Aktif &amp; Tampil LB</option>
+            <option value="HIDDEN_LB">Hidden Leaderboard</option>
             <option value="BANNED">Diban</option>
-            <option value="HIDDEN">Hidden LB</option>
           </select>
         </div>
 
+        <!-- Desktop Table -->
         <div class="table-wrap">
-          <table>
+          <table class="data-table">
             <thead>
               <tr>
-                <th>Akun</th>
-                <th>ID Akun</th>
-                <th>Role</th>
-                <th>Level / XP</th>
-                <th>Status</th>
+                <th>Pengguna</th>
+                <th>UID</th>
+                <th>Level &amp; XP</th>
+                <th>Role (Quick Switch)</th>
+                <th>Status &amp; LB</th>
                 <th style="text-align:right;">Aksi</th>
               </tr>
             </thead>
-            <tbody id="usersTableBody">
-              <tr><td colspan="6" style="color:var(--muted); text-align:center; padding:26px;">Memuat daftar akun...</td></tr>
-            </tbody>
+            <tbody id="usersTableBody"></tbody>
           </table>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div id="usersMobileCards" class="mobile-cards"></div>
+        <div id="usersEmpty" class="empty-state hidden">Tidak ada akun yang cocok dengan filter saat ini.</div>
+      </section>
+
+      <!-- TAB 2: LEADERBOARD LIVE -->
+      <section id="tabLeaderboardPanel" class="hidden">
+        <div class="lb-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Pratinjau Leaderboard Publik</h2>
+                <p class="panel-desc">Data langsung dari RPC <code>get_leaderboard</code> (akun hidden &amp; ban otomatis dikecualikan).</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div id="lbScopeGroup" class="pill-group">
+                  <button class="filter-pill active" data-scope="weekly" type="button">Top XP Mingguan</button>
+                  <button class="filter-pill" data-scope="all_time" type="button">Sepanjang Masa</button>
+                </div>
+                <button id="refreshLbBtn" class="btn btn-sm" type="button">Refresh</button>
+              </div>
+            </div>
+            <div id="lbRuleNote" class="info-note">
+              Mode <strong>Top XP Mingguan</strong>: hanya menampilkan perolehan <strong>XP</strong> (tanpa Level).
+            </div>
+            <div id="lbList" class="lb-list"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Disembunyikan dari Leaderboard</h2>
+                  <p class="panel-desc">Akun berikut tidak muncul di ranking publik. Klik untuk menampilkan kembali.</p>
+                </div>
+                <span id="hiddenCountLabel" class="mono" style="font-size:12px; color:#fdba74;">0 akun</span>
+              </div>
+              <div id="hiddenUsersList"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Akun Diban (Otomatis Tersembunyi)</h2>
+                  <p class="panel-desc">Akun yang diban otomatis keluar dari leaderboard dan chat publik.</p>
+                </div>
+              </div>
+              <div id="bannedUsersList"></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- TAB: CHAT MODERATION -->
+      <!-- TAB 3: MODERASI PUBLIC CHAT -->
       <section id="tabChatPanel" class="panel hidden">
-        <div class="toolbar">
-          <div class="pill-group" id="roomFilterGroup">
-            <button class="filter-pill active" data-room="room-1" type="button">Room 1</button>
-            <button class="filter-pill" data-room="room-2" type="button">Room 2</button>
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Moderasi Public Chat</h2>
+            <p class="panel-desc">Developer dapat menghapus semua pesan dan mengirim teks maupun foto. Member tidak dapat menghapus pesan apa pun.</p>
           </div>
-          <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); margin-left:auto; cursor:pointer;">
-            <input id="autoRefreshChat" type="checkbox" checked style="accent-color:var(--accent);" />
-            Auto-refresh (5d)
-          </label>
-          <button id="refreshChatBtn" class="btn btn-sm" type="button">Muat Ulang</button>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div id="roomFilterGroup" class="pill-group">
+              <button class="filter-pill active" data-room="room-1" type="button">Room 1</button>
+              <button class="filter-pill" data-room="room-2" type="button">Room 2</button>
+            </div>
+            <label class="live-indicator" title="Otomatis refresh setiap 5 detik">
+              <input id="autoRefreshChat" type="checkbox" checked style="accent-color:var(--dev-gold);" />
+              <span id="liveDot" class="live-dot"></span>
+              <span id="liveLabel">Auto 5s</span>
+            </label>
+            <button id="refreshChatBtn" class="btn btn-sm" type="button">Refresh</button>
+          </div>
         </div>
 
-        <div id="chatStream" class="chat-stream"></div>
+        <div class="chat-wrap">
+          <div id="chatStream" class="chat-stream"></div>
+          <button id="chatJumpBtn" class="chat-jump-btn hidden" type="button">↓ Pesan baru</button>
+        </div>
 
-        <form id="chatSendForm" class="composer">
-          <div id="chatPhotoNotice" class="notice hidden" style="margin-bottom:0;"></div>
-          <div class="composer-row">
-            <input id="chatMessageInput" class="input" type="text" placeholder="Kirim pesan sebagai staff..." style="flex:1; min-width:180px;" />
-            <label id="chatPhotoLabel" class="btn btn-sm hidden" style="cursor:pointer;">
-              Pilih Foto
-              <input id="chatPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
-            </label>
-            <button id="chatSendBtn" class="btn btn-primary btn-sm" type="submit">Kirim</button>
+        <form id="chatSendForm" class="chat-composer">
+          <div id="chatPhotoPreview" class="photo-preview-bar hidden">
+            <img id="chatPhotoPreviewImg" alt="Preview foto" />
+            <span id="chatPhotoPreviewName" class="mono" style="font-size:11.5px; color:var(--text-soft); max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+            <button id="chatPhotoClearBtn" class="btn btn-sm btn-ghost" type="button">✕</button>
           </div>
-          <div id="chatPhotoPreview" class="hidden" style="display:flex; align-items:center; gap:10px; font-size:12px; color:var(--success);">
-            <img id="chatPhotoPreviewImg" style="width:48px; height:48px; border-radius:8px; object-fit:cover; border:1px solid var(--border);" alt="preview" />
-            <span id="chatPhotoPreviewName">Foto siap dikirim</span>
-            <button id="chatPhotoClearBtn" class="btn btn-sm btn-danger" type="button">Hapus</button>
+          <div class="composer-row">
+            <input id="chatPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+            <label for="chatPhotoInput" class="btn" style="cursor:pointer;" title="Lampirkan foto (maks 5 MB)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Foto</span>
+            </label>
+            <input id="chatMessageInput" class="input" type="text" placeholder="Kirim pesan sebagai Developer ke room aktif..." maxlength="500" />
+            <button id="chatSendBtn" class="btn btn-primary" type="submit">Kirim</button>
           </div>
         </form>
       </section>
     </main>
   </div>
 
-  <!-- EDIT ACCOUNT MODAL -->
-  <div id="editModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h2 style="font-size:18px; font-weight:800;">Kelola Akun</h2>
-          <div id="editTargetSub" style="font-size:12.5px; color:var(--muted);"></div>
-        </div>
-        <button id="closeEditModal" class="btn btn-sm" type="button">Tutup</button>
+  <!-- MODAL: KELOLA AKUN -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editModalTitle" class="modal-title">Kelola Akun</h3>
+        <button id="closeEditModal" class="btn btn-sm btn-ghost" type="button" aria-label="Tutup">✕</button>
       </div>
+      <form id="editAccountForm">
+        <div class="modal-body">
+          <div class="edit-user-banner">
+            <div id="editUserAvatar" class="avatar">U</div>
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <strong id="editUserName">-</strong>
+                <span id="editUserBadge"></span>
+              </div>
+              <div id="editUserSub" class="mono" style="font-size:11.5px; color:var(--muted);">-</div>
+            </div>
+          </div>
 
-      <form id="editAccountForm" class="stack">
-        <div>
-          <label class="field-label" for="editRole">Role Akun</label>
-          <select id="editRole" class="select"></select>
+          <div id="editError" class="alert-error hidden" role="alert"></div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="editRole">Role Akun</label>
+              <select id="editRole" class="select">
+                <option value="DEV">DEV (Developer)</option>
+                <option value="ADMIN">ADMIN (Admin)</option>
+                <option value="MOD">MOD (Moderator)</option>
+                <option value="MEMBER">MEMBER (Member)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="editUid">
+                <span>ID Akun (#UID)</span>
+                <span class="field-hint">Unik</span>
+              </label>
+              <input id="editUid" class="input mono" type="number" min="1" step="1" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="editLevel">
+              <span>Level Akun</span>
+              <span id="editCurrentXpTag" class="field-hint mono">XP saat ini: 0</span>
+            </label>
+            <input id="editLevel" class="input mono" type="number" min="1" max="999" step="1" required />
+            <span id="editXpHint" class="field-hint">XP tidak akan berubah jika Level tetap sama.</span>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div class="switch-title">Sembunyikan dari Leaderboard</div>
+              <div class="switch-sub">Akun disembunyikan dari Top XP Mingguan &amp; Sepanjang Masa.</div>
+            </div>
+            <label class="switch">
+              <input id="editHideLb" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div class="switch-title">Ban Akun</div>
+              <div id="editBanHint" class="switch-sub">Blokir kirim chat &amp; sembunyikan otomatis dari leaderboard.</div>
+            </div>
+            <label class="switch">
+              <input id="editIsBanned" type="checkbox" />
+              <span class="slider danger-on"></span>
+            </label>
+          </div>
+
+          <div id="banReasonWrap" class="field hidden" style="margin-bottom:0;">
+            <label class="field-label" for="editBanReason">Alasan Ban</label>
+            <textarea id="editBanReason" class="textarea" placeholder="Contoh: Spam di Public Chat atau melanggar aturan komunitas..."></textarea>
+          </div>
         </div>
-
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="editLevel">Level Akun (1–999)</label>
-            <input id="editLevel" class="input mono" type="number" min="1" max="999" required />
-            <div id="editXpHint" style="font-size:11px; color:var(--muted); margin-top:4px;"></div>
-          </div>
-          <div>
-            <label class="field-label" for="editUid">ID Akun (#UID)</label>
-            <input id="editUid" class="input mono" type="number" min="1" required />
-            <div id="editUidHint" style="font-size:11px; color:var(--muted); margin-top:4px;"></div>
-          </div>
-        </div>
-
-        <label class="switch-row">
-          <div>
-            <div style="font-size:13px; font-weight:700;">Sembunyikan dari Leaderboard</div>
-            <div style="font-size:11.5px; color:var(--muted);">Akun tidak tampil di Top XP &amp; Sepanjang Masa.</div>
-          </div>
-          <input id="editHideLb" type="checkbox" />
-        </label>
-
-        <label class="switch-row">
-          <div>
-            <div style="font-size:13px; font-weight:700; color:var(--danger);">Ban Akun</div>
-            <div style="font-size:11.5px; color:var(--muted);">Blokir dari chat publik &amp; sembunyikan dari leaderboard.</div>
-          </div>
-          <input id="editIsBanned" type="checkbox" />
-        </label>
-
-        <div id="banReasonWrap">
-          <label class="field-label" for="editBanReason">Alasan Ban</label>
-          <textarea id="editBanReason" class="textarea" placeholder="Contoh: Spam tautan / perilaku toxic di chat publik"></textarea>
-        </div>
-
-        <div id="editError" class="error-box hidden"></div>
-
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+        <div class="modal-foot">
           <button id="cancelEditBtn" class="btn" type="button">Batal</button>
           <button id="saveEditBtn" class="btn btn-primary" type="submit">Simpan Perubahan</button>
         </div>
@@ -777,17 +1407,36 @@
     </div>
   </div>
 
+  <!-- MODAL: KONFIRMASI HAPUS PESAN (menggantikan window.confirm) -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <h3 id="confirmModalTitle" class="modal-title">Konfirmasi</h3>
+        <button id="closeConfirmModal" class="btn btn-sm btn-ghost" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmMessage" style="font-size:13.5px; color:var(--text);"></div>
+        <div id="confirmPreview" class="confirm-preview hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="confirmCancelBtn" class="btn" type="button">Batal</button>
+        <button id="confirmOkBtn" class="btn btn-danger" type="button">Hapus Permanen</button>
+      </div>
+    </div>
+  </div>
+
   <!-- IMAGE LIGHTBOX -->
-  <div id="lightboxModal" class="modal-backdrop hidden">
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
     <img id="lightboxImg" class="lightbox-img" alt="Foto Lampiran" />
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
     const DEFAULT_SUPABASE_URL = "https://hjmigpwpsrpwjlcvyrct.supabase.co";
     const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhqbWlncHdwc3Jwd2psY3Z5cmN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDE5MjMsImV4cCI6MjExMzAxNzkyM30.Qsa9NnOSZP7w9dYLA5vwyka_y706fNz7NYMSR93mPmM";
-    const SESSION_KEY = "amdz_staff_session_v1";
+    const SESSION_KEY = "amdz_dev_console_session_v2";
+    const LEGACY_SESSION_KEY = "amdz_staff_session_v1";
 
     const ROLE_ICONS = {
       DEV: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>',
@@ -800,12 +1449,21 @@
       anonKey: localStorage.getItem("amdz_supa_anon") || DEFAULT_SUPABASE_ANON_KEY,
       session: null,
       profile: null,
+      allProfiles: [],
       users: [],
+      leaderboard: [],
+      lbScope: "weekly",
       roleFilter: "ALL",
       activeRoom: "room-1",
+      activeTab: "users",
       pendingFile: null,
+      pendingPreviewUrl: null,
       editingUser: null,
-      chatTimer: null
+      chatTimer: null,
+      lastChatSignature: "",
+      forceChatScrollNext: true,
+      refreshPromise: null,
+      confirmResolver: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -825,7 +1483,7 @@
       el.className = "toast" + (isError ? " error" : "");
       el.classList.remove("hidden");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add("hidden"), 3200);
+      el._t = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
     function roleBadgeHtml(role, expanded = false) {
@@ -841,6 +1499,10 @@
       return 50 * (l - 1) * l;
     }
 
+    function formatNum(n) {
+      return Number(n || 0).toLocaleString("id-ID");
+    }
+
     function formatWib(iso) {
       if (!iso) return "--:--";
       try {
@@ -852,14 +1514,33 @@
           minute: "2-digit"
         }) + " WIB";
       } catch {
-        return iso;
+        return String(iso);
       }
     }
 
+    function formatWatchHours(secs) {
+      const s = Number(secs || 0);
+      if (s <= 0) return "0 mnt";
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      return h > 0 ? `${h}j ${m}m` : `${m} mnt`;
+    }
+
+    function avatarHtml(url, name, extraClass = "") {
+      const initial = esc((name || "U").trim().charAt(0).toUpperCase() || "U");
+      if (url) {
+        return `<div class="avatar ${extraClass}"><img src="${esc(url)}" alt="${esc(name || "Avatar")}" loading="lazy" /></div>`;
+      }
+      return `<div class="avatar ${extraClass}">${initial}</div>`;
+    }
+
+    /* Strict client mirror of server chat deletion rule:
+       DEV = all, ADMIN = own + MOD + MEMBER, MOD = own + MEMBER, MEMBER = NONE */
     function canDeleteChat(msg) {
       if (!state.profile || state.profile.is_banned) return false;
-      if (msg.user_id === state.profile.id) return true;
       const me = String(state.profile.role || "").toUpperCase();
+      if (!["DEV", "ADMIN", "MOD"].includes(me)) return false;
+      if (msg.user_id === state.profile.id) return true;
       const target = String(msg.author_role || "MEMBER").toUpperCase();
       if (me === "DEV") return true;
       if (me === "ADMIN") return target === "MOD" || target === "MEMBER";
@@ -867,16 +1548,103 @@
       return false;
     }
 
-    function canEditAccount(target) {
-      if (!state.profile) return false;
-      const me = String(state.profile.role || "").toUpperCase();
-      const tr = String(target.role || "MEMBER").toUpperCase();
-      if (me === "DEV") return true;
-      if (me === "ADMIN") return tr === "MOD" || tr === "MEMBER" || target.id === state.profile.id;
-      return false;
+    function saveSession(session) {
+      state.session = session;
+      if (session) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(LEGACY_SESSION_KEY);
+      }
     }
 
-    async function apiFetch(path, options = {}) {
+    function forceLogout(errorMsg = "") {
+      stopChatPolling();
+      clearPendingPhoto();
+      saveSession(null);
+      state.profile = null;
+      state.allProfiles = [];
+      state.users = [];
+      state.leaderboard = [];
+      state.lastChatSignature = "";
+      showAuthView(errorMsg);
+    }
+
+    function showAuthView(errorMsg = "") {
+      stopChatPolling();
+      $("appView").classList.add("hidden");
+      $("authView").classList.remove("hidden");
+      const errEl = $("authError");
+      if (errorMsg) {
+        errEl.textContent = errorMsg;
+        errEl.classList.remove("hidden");
+      } else {
+        errEl.classList.add("hidden");
+      }
+    }
+
+    function updateTopbarProfile() {
+      const p = state.profile;
+      if (!p) return;
+      const av = $("meAvatar");
+      if (p.avatar_url) {
+        av.innerHTML = `<img src="${esc(p.avatar_url)}" alt="${esc(p.display_name || p.username)}" />`;
+      } else {
+        av.textContent = ((p.display_name || p.username || "D").charAt(0) || "D").toUpperCase();
+      }
+      $("meName").textContent = p.display_name || p.username || "Developer";
+      $("meRoleBadge").innerHTML = roleBadgeHtml(p.role, true);
+      $("meMeta").textContent = `#${p.uid} · Lv.${p.level} · ${formatNum(p.total_xp)} XP`;
+    }
+
+    /* Bug C Fix: deduplicated token refresh before API calls + recovery on HTTP 401 */
+    async function refreshSessionIfNeeded(force = false) {
+      if (!state.session) return false;
+      const now = Math.floor(Date.now() / 1000);
+      if (!force && (state.session.expires_at || 0) - now > 90) return true;
+      if (!state.session.refresh_token) return false;
+
+      if (state.refreshPromise) return state.refreshPromise;
+
+      state.refreshPromise = (async () => {
+        try {
+          const res = await fetch(`${state.url.replace(/\/+$/, "")}/auth/v1/token?grant_type=refresh_token`, {
+            method: "POST",
+            headers: {
+              apikey: state.anonKey,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ refresh_token: state.session.refresh_token })
+          });
+          if (!res.ok) return false;
+          const data = await res.json();
+          if (!data || !data.access_token) return false;
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || state.session.refresh_token,
+            expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
+            user: data.user || state.session.user
+          });
+          return true;
+        } catch {
+          return false;
+        } finally {
+          state.refreshPromise = null;
+        }
+      })();
+
+      return state.refreshPromise;
+    }
+
+    async function apiFetch(path, options = {}, retried = false) {
+      if (state.session) {
+        const ok = await refreshSessionIfNeeded(false);
+        if (!ok) {
+          forceLogout("Sesi login Anda telah berakhir. Silakan masuk kembali.");
+          throw new Error("Sesi berakhir, silakan masuk kembali.");
+        }
+      }
+
       const headers = {
         apikey: state.anonKey,
         Authorization: `Bearer ${state.session ? state.session.access_token : state.anonKey}`,
@@ -886,6 +1654,16 @@
         ...options,
         headers
       });
+
+      if (res.status === 401 && state.session && !retried) {
+        const refreshed = await refreshSessionIfNeeded(true);
+        if (refreshed) {
+          return apiFetch(path, options, true);
+        }
+        forceLogout("Token akses kedaluwarsa (HTTP 401). Silakan login kembali.");
+        throw new Error("Token akses kedaluwarsa. Silakan login kembali.");
+      }
+
       const text = await res.text();
       let data = null;
       try { data = text ? JSON.parse(text) : null; } catch { data = text; }
@@ -904,125 +1682,115 @@
       });
     }
 
-    function saveSession(session) {
-      state.session = session;
-      if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      else localStorage.removeItem(SESSION_KEY);
+    /* Bug E Fix: Custom in-page Confirmation Modal (never window.confirm) */
+    function openConfirmModal({ title = "Konfirmasi", message, preview = "", confirmText = "Hapus Permanen", danger = true }) {
+      $("confirmModalTitle").textContent = title;
+      $("confirmMessage").textContent = message;
+      const pv = $("confirmPreview");
+      if (preview) {
+        pv.textContent = preview;
+        pv.classList.remove("hidden");
+      } else {
+        pv.classList.add("hidden");
+      }
+      const okBtn = $("confirmOkBtn");
+      okBtn.textContent = confirmText;
+      okBtn.className = "btn " + (danger ? "btn-danger" : "btn-primary");
+      $("confirmModal").classList.remove("hidden");
+
+      return new Promise((resolve) => {
+        state.confirmResolver = resolve;
+      });
     }
 
-    async function refreshSessionIfNeeded() {
-      if (!state.session) return false;
-      const now = Math.floor(Date.now() / 1000);
-      if ((state.session.expires_at || 0) - now > 60) return true;
-      if (!state.session.refresh_token) return false;
-      try {
-        const res = await fetch(`${state.url.replace(/\/+$/, "")}/auth/v1/token?grant_type=refresh_token`, {
-          method: "POST",
-          headers: { apikey: state.anonKey, "Content-Type": "application/json" },
-          body: JSON.stringify({ refresh_token: state.session.refresh_token })
-        });
-        if (!res.ok) return false;
-        const data = await res.json();
-        saveSession({
-          access_token: data.access_token,
-          refresh_token: data.refresh_token,
-          expires_at: data.expires_at || (now + (data.expires_in || 3600)),
-          user: data.user
-        });
-        return true;
-      } catch {
-        return false;
+    function closeConfirmModal(result) {
+      $("confirmModal").classList.add("hidden");
+      if (state.confirmResolver) {
+        const r = state.confirmResolver;
+        state.confirmResolver = null;
+        r(Boolean(result));
       }
+    }
+
+    /* Boot & Strict DEV-Only Gate */
+    async function fetchMyProfile() {
+      const uid = state.session?.user?.id;
+      if (!uid) return null;
+      const rows = await apiFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(uid)}&select=*`);
+      return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
     }
 
     async function bootAuthenticated() {
-      const ok = await refreshSessionIfNeeded();
-      if (!ok) {
-        saveSession(null);
-        showAuthView();
+      const profile = await fetchMyProfile();
+      if (!profile) {
+        forceLogout("Profil akun tidak ditemukan di database.");
         return;
       }
-      const userId = state.session.user.id;
-      const rows = await apiFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=*`);
-      const profile = Array.isArray(rows) ? rows[0] : null;
-      if (!profile) {
-        throw new Error("Profil tidak ditemukan di database.");
-      }
-      const role = String(profile.role || "").toUpperCase();
-      if (!["DEV", "ADMIN", "MOD"].includes(role)) {
-        saveSession(null);
-        throw new Error("Akses ditolak: akun Anda bukan Developer, Admin, atau Moderator.");
-      }
       if (profile.is_banned) {
-        saveSession(null);
-        throw new Error("Akun staff Anda sedang diban.");
+        forceLogout(`Akun Anda sedang diban${profile.ban_reason ? `: ${profile.ban_reason}` : "."}`);
+        return;
       }
+      const role = String(profile.role || "MEMBER").toUpperCase();
+      if (role !== "DEV") {
+        forceLogout(`Akses ditolak. Dashboard ini khusus untuk Developer (DEV). Role akun Anda: ${role}.`);
+        return;
+      }
+
       state.profile = profile;
-      showAppView();
-      await Promise.all([loadStats(), loadUsers(), loadChat()]);
+      updateTopbarProfile();
+
+      $("authView").classList.add("hidden");
+      $("appView").classList.remove("hidden");
+
+      await Promise.all([loadStats(), loadUsers(), loadAllProfilesForLists(), loadLeaderboard()]);
+      state.forceChatScrollNext = true;
+      await loadChat();
       startChatPolling();
     }
 
-    function showAuthView(errorMsg = "") {
-      stopChatPolling();
-      $("appView").classList.add("hidden");
-      $("authView").classList.remove("hidden");
-      $("cfgUrl").value = state.url;
-      $("cfgAnon").value = state.anonKey;
-      const errEl = $("authError");
-      if (errorMsg) {
-        errEl.textContent = errorMsg;
-        errEl.classList.remove("hidden");
-      } else {
-        errEl.classList.add("hidden");
+    async function syncOwnProfileIfNeeded(targetId) {
+      if (!state.profile || targetId !== state.profile.id) return true;
+      const refreshed = await fetchMyProfile();
+      if (!refreshed) return true;
+      if (refreshed.is_banned || String(refreshed.role || "").toUpperCase() !== "DEV") {
+        forceLogout("Akses Developer Anda telah dicabut. Silakan masuk dengan akun DEV.");
+        return false;
       }
-    }
-
-    function showAppView() {
-      $("authView").classList.add("hidden");
-      $("appView").classList.remove("hidden");
-      const p = state.profile;
-      const role = String(p.role || "").toUpperCase();
-      $("meName").textContent = p.display_name;
-      $("meUid").textContent = `#${p.uid}`;
-      $("meRoleBadge").innerHTML = roleBadgeHtml(role, true);
-      $("meAvatar").innerHTML = p.avatar_url
-        ? `<img src="${esc(p.avatar_url)}" alt="${esc(p.display_name)}" />`
-        : esc((p.display_name || "A").charAt(0).toUpperCase());
-
-      // Permission notices
-      const permEl = $("permNotice");
-      if (role === "DEV") {
-        permEl.innerHTML = `${roleBadgeHtml("DEV", true)} Akses penuh: kelola semua role, level, ID Akun (#UID), ban/unban, sembunyikan leaderboard, kirim foto, &amp; hapus semua chat.`;
-      } else if (role === "ADMIN") {
-        permEl.innerHTML = `${roleBadgeHtml("ADMIN", true)} Kelola role MOD/MEMBER, level, ban, &amp; hide leaderboard (tidak bisa ubah akun DEV/Admin lain atau #UID). Bisa kirim foto &amp; hapus chat MOD/MEMBER/sendiri.`;
-      } else {
-        permEl.innerHTML = `${roleBadgeHtml("MOD", true)} Mode Moderator: lihat daftar akun (read-only) &amp; hapus chat Member atau pesan sendiri di tab Moderasi Public Chat. Tidak dapat mengirim foto.`;
-      }
-
-      // Chat photo permission (DEV & ADMIN ONLY)
-      const canPhoto = role === "DEV" || role === "ADMIN";
-      $("chatPhotoLabel").classList.toggle("hidden", !canPhoto);
-      const photoNotice = $("chatPhotoNotice");
-      if (!canPhoto) {
-        photoNotice.textContent = "Moderator hanya dapat menghapus pesan Member / pesan sendiri dan tidak dapat mengirim foto.";
-        photoNotice.classList.remove("hidden");
-      } else {
-        photoNotice.classList.add("hidden");
-      }
+      state.profile = refreshed;
+      updateTopbarProfile();
+      return true;
     }
 
     async function loadStats() {
       try {
         const s = await rpc("staff_dashboard_stats");
-        $("statUsers").textContent = s.total_users ?? 0;
-        $("statDevs").textContent = s.dev_count ?? 0;
-        $("statAdmins").textContent = s.admin_count ?? 0;
-        $("statMods").textContent = s.mod_count ?? 0;
-        $("statBanned").textContent = s.banned_count ?? 0;
-        $("statHidden").textContent = s.hidden_lb_count ?? 0;
-        $("statMessages").textContent = s.total_messages ?? 0;
-        $("statAnimes").textContent = s.total_animes ?? 0;
+        if (!s) return;
+        $("kpiUsers").textContent = formatNum(s.total_users);
+        $("kpiRolesSub").textContent = `${s.dev_count || 0} DEV · ${s.admin_count || 0} ADMIN · ${s.mod_count || 0} MOD`;
+        const modTotal = Number(s.banned_count || 0) + Number(s.hidden_lb_count || 0);
+        $("kpiModeration").textContent = formatNum(modTotal);
+        $("kpiModerationSub").textContent = `${s.banned_count || 0} Diban · ${s.hidden_lb_count || 0} Hidden LB`;
+        $("kpiMessages").textContent = formatNum(s.total_messages);
+        $("kpiAnimes").textContent = formatNum(s.total_animes);
+
+        const hiddenBadge = $("hiddenTabBadge");
+        const hCount = Number(s.hidden_lb_count || 0);
+        if (hCount > 0) {
+          hiddenBadge.textContent = String(hCount);
+          hiddenBadge.classList.remove("hidden");
+        } else {
+          hiddenBadge.classList.add("hidden");
+        }
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function loadAllProfilesForLists() {
+      try {
+        const rows = await rpc("staff_list_profiles", { p_search: "", p_role: "ALL", p_limit: 300 });
+        state.allProfiles = Array.isArray(rows) ? rows : [];
+        renderHiddenAndBannedLists();
       } catch (err) {
         showToast(err.message, true);
       }
@@ -1030,72 +1798,171 @@
 
     async function loadUsers() {
       try {
-        const q = $("userSearchInput").value.trim();
         const rows = await rpc("staff_list_profiles", {
-          p_search: q,
+          p_search: $("userSearchInput").value.trim(),
           p_role: state.roleFilter,
           p_limit: 200
         });
         state.users = Array.isArray(rows) ? rows : [];
+        if (!$("userSearchInput").value.trim() && state.roleFilter === "ALL") {
+          state.allProfiles = [...state.users];
+          renderHiddenAndBannedLists();
+        }
         renderUsers();
       } catch (err) {
         showToast(err.message, true);
       }
     }
 
-    function renderUsers() {
-      const statusFilter = $("statusFilterSelect").value;
-      const filtered = state.users.filter((u) => {
-        if (statusFilter === "BANNED") return u.is_banned;
-        if (statusFilter === "HIDDEN") return u.hide_from_leaderboard;
-        if (statusFilter === "ACTIVE") return !u.is_banned && !u.hide_from_leaderboard;
+    function getFilteredUsers() {
+      const st = $("statusFilterSelect").value;
+      return state.users.filter((u) => {
+        if (st === "ACTIVE") return !u.is_banned && !u.hide_from_leaderboard;
+        if (st === "HIDDEN_LB") return Boolean(u.hide_from_leaderboard);
+        if (st === "BANNED") return Boolean(u.is_banned);
         return true;
       });
+    }
 
-      const tbody = $("usersTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted); text-align:center; padding:26px;">Tidak ada akun yang cocok.</td></tr>';
-        return;
-      }
+    function statusPillsHtml(u) {
+      const pills = [];
+      if (u.is_banned) pills.push('<span class="status-pill status-banned">Diban</span>');
+      if (u.hide_from_leaderboard) pills.push('<span class="status-pill status-hidden">Hidden LB</span>');
+      if (!u.is_banned && !u.hide_from_leaderboard) pills.push('<span class="status-pill status-ok">Tampil LB</span>');
+      return pills.join("");
+    }
 
-      tbody.innerHTML = filtered.map((u) => {
-        const avatar = u.avatar_url
-          ? `<img src="${esc(u.avatar_url)}" alt="${esc(u.display_name)}" />`
-          : esc((u.display_name || "A").charAt(0).toUpperCase());
-        const statuses = [];
-        if (u.is_banned) statuses.push('<span class="status-chip status-ban">Diban</span>');
-        if (u.hide_from_leaderboard) statuses.push('<span class="status-chip status-hide">Hidden LB</span>');
-        if (!statuses.length) statuses.push('<span class="status-chip status-ok">Aktif</span>');
+    function renderRoleSelectHtml(u) {
+      const cur = String(u.role || "MEMBER").toUpperCase();
+      const opts = ["DEV", "ADMIN", "MOD", "MEMBER"]
+        .map((r) => `<option value="${r}" ${r === cur ? "selected" : ""}>${r}</option>`)
+        .join("");
+      return `<select class="select-compact" data-quick-role="${esc(u.id)}" data-prev-role="${esc(cur)}" aria-label="Ubah role ${esc(u.display_name || u.username)}">${opts}</select>`;
+    }
 
-        const editable = canEditAccount(u);
+    function renderUsers() {
+      const list = getFilteredUsers();
+      $("usersCountLabel").textContent = `${list.length} akun`;
+      $("usersEmpty").classList.toggle("hidden", list.length > 0);
+
+      $("usersTableBody").innerHTML = list.map((u) => {
+        const isSelf = state.profile && u.id === state.profile.id;
+        const hideBtnLabel = u.hide_from_leaderboard ? "Tampilkan LB" : "Sembunyikan LB";
+        const hideBtnClass = u.hide_from_leaderboard ? "btn-ok" : "btn-warn";
         return `
           <tr>
             <td>
               <div class="user-cell">
-                <div class="avatar">${avatar}</div>
-                <div>
-                  <div style="font-weight:700; color:${esc(u.name_color || '#f5f5fa')}">${esc(u.display_name)}</div>
-                  <div style="font-size:11.5px; color:var(--muted);">@${esc(u.username)}${u.email ? ` • ${esc(u.email)}` : ""}</div>
+                ${avatarHtml(u.avatar_url, u.display_name || u.username)}
+                <div style="min-width:0;">
+                  <div class="user-name-line">
+                    <span>${esc(u.display_name || u.username)}</span>
+                    ${isSelf ? '<span class="mono" style="font-size:10px; color:var(--dev-gold);">(Anda)</span>' : ""}
+                  </div>
+                  <div class="user-sub">@${esc(u.username)}${u.email ? ` · ${esc(u.email)}` : ""}</div>
                 </div>
               </div>
             </td>
-            <td class="mono">#${u.uid}</td>
-            <td>${roleBadgeHtml(u.role, true)}</td>
-            <td>
+            <td class="mono" style="color:var(--text-soft);">#${u.uid}</td>
+            <td class="mono">
               <div style="font-weight:700;">Lv.${u.level}</div>
-              <div class="mono" style="color:var(--muted); font-size:11px;">${Number(u.total_xp || 0).toLocaleString("id-ID")} XP</div>
+              <div style="font-size:11px; color:var(--muted);">${formatNum(u.total_xp)} XP</div>
             </td>
-            <td><div style="display:flex; gap:5px; flex-wrap:wrap;">${statuses.join("")}</div></td>
-            <td style="text-align:right;">
-              ${editable
-                ? `<button class="btn btn-sm" data-edit-id="${esc(u.id)}" type="button">Kelola</button>`
-                : `<span style="font-size:11.5px; color:var(--muted);">Read-only</span>`}
+            <td>
+              <div class="role-cell">
+                ${roleBadgeHtml(u.role)}
+                ${renderRoleSelectHtml(u)}
+              </div>
+            </td>
+            <td>
+              <div class="status-stack">${statusPillsHtml(u)}</div>
+              ${u.is_banned && u.ban_reason ? `<div style="font-size:11px; color:#fda4af; margin-top:3px;">${esc(u.ban_reason)}</div>` : ""}
+            </td>
+            <td>
+              <div class="actions-cell">
+                <button class="btn btn-sm ${hideBtnClass}" data-toggle-hide="${esc(u.id)}" type="button" title="${hideBtnLabel}">
+                  ${hideBtnLabel}
+                </button>
+                <button class="btn btn-sm" data-edit-id="${esc(u.id)}" type="button">Kelola</button>
+              </div>
             </td>
           </tr>
         `;
       }).join("");
 
-      tbody.querySelectorAll("[data-edit-id]").forEach((btn) => {
+      $("usersMobileCards").innerHTML = list.map((u) => {
+        const isSelf = state.profile && u.id === state.profile.id;
+        const hideBtnLabel = u.hide_from_leaderboard ? "Tampilkan LB" : "Hide LB";
+        const hideBtnClass = u.hide_from_leaderboard ? "btn-ok" : "btn-warn";
+        return `
+          <div class="user-card-m">
+            <div class="ucm-top">
+              <div class="user-cell" style="flex:1;">
+                ${avatarHtml(u.avatar_url, u.display_name || u.username)}
+                <div style="min-width:0;">
+                  <div class="user-name-line">
+                    <span>${esc(u.display_name || u.username)}</span>
+                    ${isSelf ? '<span class="mono" style="font-size:10px; color:var(--dev-gold);">(Anda)</span>' : ""}
+                  </div>
+                  <div class="user-sub">@${esc(u.username)}${u.email ? ` · ${esc(u.email)}` : ""}</div>
+                </div>
+              </div>
+              ${roleBadgeHtml(u.role)}
+            </div>
+            <div class="ucm-stats">
+              <span>#${u.uid}</span>
+              <span>Lv.${u.level}</span>
+              <span>${formatNum(u.total_xp)} XP</span>
+              <span class="status-stack">${statusPillsHtml(u)}</span>
+            </div>
+            <div class="ucm-controls">
+              ${renderRoleSelectHtml(u)}
+              <button class="btn btn-sm ${hideBtnClass}" data-toggle-hide="${esc(u.id)}" type="button">${hideBtnLabel}</button>
+              <button class="btn btn-sm" data-edit-id="${esc(u.id)}" type="button" style="margin-left:auto;">Kelola</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      bindUserActionHandlers($("usersTableBody"));
+      bindUserActionHandlers($("usersMobileCards"));
+    }
+
+    function bindUserActionHandlers(root) {
+      root.querySelectorAll("[data-quick-role]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const userId = sel.dataset.quickRole;
+          const prevRole = sel.dataset.prevRole;
+          const newRole = sel.value;
+          if (newRole === prevRole) return;
+          sel.disabled = true;
+          try {
+            await rpc("staff_update_account", {
+              p_target_user_id: userId,
+              p_role: newRole
+            });
+            showToast(`Role berhasil diubah ke ${newRole} (XP tetap aman).`);
+            const stillDev = await syncOwnProfileIfNeeded(userId);
+            if (!stillDev) return;
+            await Promise.all([loadUsers(), loadStats(), loadAllProfilesForLists(), loadLeaderboard()]);
+          } catch (err) {
+            sel.value = prevRole;
+            sel.disabled = false;
+            showToast(err.message, true);
+          }
+        });
+      });
+
+      root.querySelectorAll("[data-toggle-hide]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const userId = btn.dataset.toggleHide;
+          const target = state.users.find((x) => x.id === userId) || state.allProfiles.find((x) => x.id === userId);
+          if (!target) return;
+          await toggleLeaderboardVisibility(target, btn);
+        });
+      });
+
+      root.querySelectorAll("[data-edit-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = state.users.find((x) => x.id === btn.dataset.editId);
           if (target) openEditModal(target);
@@ -1103,32 +1970,196 @@
       });
     }
 
+    async function toggleLeaderboardVisibility(user, triggerBtn) {
+      const nextHidden = !user.hide_from_leaderboard;
+      if (triggerBtn) triggerBtn.disabled = true;
+      try {
+        await rpc("staff_update_account", {
+          p_target_user_id: user.id,
+          p_hide_from_leaderboard: nextHidden
+        });
+        showToast(
+          nextHidden
+            ? `${user.display_name || user.username} disembunyikan dari leaderboard.`
+            : `${user.display_name || user.username} ditampilkan kembali di leaderboard.`
+        );
+        await syncOwnProfileIfNeeded(user.id);
+        await Promise.all([loadUsers(), loadStats(), loadAllProfilesForLists(), loadLeaderboard()]);
+      } catch (err) {
+        if (triggerBtn) triggerBtn.disabled = false;
+        showToast(err.message, true);
+      }
+    }
+
+    /* TAB 2: LEADERBOARD LIVE */
+    async function loadLeaderboard() {
+      try {
+        const rows = await rpc("get_leaderboard", { p_scope: state.lbScope, p_limit: 50 });
+        state.leaderboard = Array.isArray(rows) ? rows : [];
+        renderLeaderboard();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function renderLeaderboard() {
+      const isWeekly = state.lbScope === "weekly";
+      $("lbRuleNote").innerHTML = isWeekly
+        ? 'Mode <strong>Top XP Mingguan</strong>: hanya menampilkan <strong>XP</strong> (tanpa Level, sesuai tampilan Home screen).'
+        : 'Mode <strong>Sepanjang Masa</strong>: menampilkan <strong>Level</strong> dan total <strong>XP</strong>.';
+
+      const listEl = $("lbList");
+      if (!state.leaderboard.length) {
+        listEl.innerHTML = '<div class="empty-state">Belum ada akun yang tampil di leaderboard ini.</div>';
+        return;
+      }
+
+      listEl.innerHTML = state.leaderboard.map((row) => {
+        const rankNum = Number(row.rank || 0);
+        const rClass = rankNum === 1 ? "r1" : rankNum === 2 ? "r2" : rankNum === 3 ? "r3" : "";
+        const xpVal = isWeekly ? row.weekly_xp : row.total_xp;
+        return `
+          <div class="lb-row">
+            <div class="lb-rank ${rClass}">${rankNum}</div>
+            ${avatarHtml(row.avatar_url, row.display_name || row.username)}
+            <div class="lb-body">
+              <div class="lb-name-row">
+                <strong style="color:${esc(row.name_color || "#f3f5f8")}">${esc(row.display_name || row.username)}</strong>
+                ${roleBadgeHtml(row.role)}
+                <span class="mono" style="font-size:11px; color:var(--muted);">#${row.uid}</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted);">@${esc(row.username)} · ${formatWatchHours(row.total_watch_seconds)}</div>
+            </div>
+            <div class="lb-score">
+              <div class="lb-xp">${formatNum(xpVal)} XP</div>
+              ${isWeekly ? "" : `<div class="lb-lv">Lv.${row.level}</div>`}
+            </div>
+            <button class="btn btn-sm btn-warn" data-lb-hide="${esc(row.user_id)}" type="button" title="Sembunyikan dari leaderboard">
+              Hide
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-lb-hide]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.lbHide;
+          const row = state.leaderboard.find((x) => x.user_id === uid);
+          const profile = state.allProfiles.find((x) => x.id === uid) || {
+            id: uid,
+            display_name: row?.display_name || row?.username || "Akun",
+            hide_from_leaderboard: false
+          };
+          await toggleLeaderboardVisibility({ ...profile, hide_from_leaderboard: false }, btn);
+        });
+      });
+    }
+
+    function renderHiddenAndBannedLists() {
+      const hidden = state.allProfiles.filter((u) => Boolean(u.hide_from_leaderboard));
+      const banned = state.allProfiles.filter((u) => Boolean(u.is_banned));
+
+      $("hiddenCountLabel").textContent = `${hidden.length} akun`;
+      const hEl = $("hiddenUsersList");
+      if (!hidden.length) {
+        hEl.innerHTML = '<div class="empty-state" style="padding:24px 16px;">Tidak ada akun yang disembunyikan secara manual.</div>';
+      } else {
+        hEl.innerHTML = hidden.map((u) => `
+          <div class="hidden-row">
+            <div class="user-cell" style="flex:1;">
+              ${avatarHtml(u.avatar_url, u.display_name || u.username, "round")}
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <strong style="font-size:13px;">${esc(u.display_name || u.username)}</strong>
+                  ${roleBadgeHtml(u.role)}
+                </div>
+                <div class="mono" style="font-size:11px; color:var(--muted);">#${u.uid} · Lv.${u.level} · ${formatNum(u.total_xp)} XP</div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-ok" data-unhide-id="${esc(u.id)}" type="button">Tampilkan Kembali</button>
+          </div>
+        `).join("");
+
+        hEl.querySelectorAll("[data-unhide-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const target = state.allProfiles.find((x) => x.id === btn.dataset.unhideId);
+            if (!target) return;
+            await toggleLeaderboardVisibility(target, btn);
+          });
+        });
+      }
+
+      const bEl = $("bannedUsersList");
+      if (!banned.length) {
+        bEl.innerHTML = '<div class="empty-state" style="padding:20px 16px;">Tidak ada akun yang sedang diban.</div>';
+      } else {
+        bEl.innerHTML = banned.map((u) => `
+          <div class="hidden-row">
+            <div class="user-cell" style="flex:1;">
+              ${avatarHtml(u.avatar_url, u.display_name || u.username, "round")}
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <strong style="font-size:13px;">${esc(u.display_name || u.username)}</strong>
+                  <span class="status-pill status-banned">Diban</span>
+                </div>
+                <div style="font-size:11px; color:var(--muted);">${esc(u.ban_reason || "Tanpa alasan")}</div>
+              </div>
+            </div>
+            <button class="btn btn-sm" data-manage-banned="${esc(u.id)}" type="button">Kelola</button>
+          </div>
+        `).join("");
+
+        bEl.querySelectorAll("[data-manage-banned]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = state.allProfiles.find((x) => x.id === btn.dataset.manageBanned);
+            if (target) openEditModal(target);
+          });
+        });
+      }
+    }
+
+    /* EDIT MODAL */
     function openEditModal(user) {
       state.editingUser = user;
-      const myRole = String(state.profile.role || "").toUpperCase();
-      $("editTargetSub").textContent = `${user.display_name} (@${user.username}) • #${user.uid}`;
       $("editError").classList.add("hidden");
 
-      const roleSel = $("editRole");
-      const allowedRoles = myRole === "DEV" ? ["DEV", "ADMIN", "MOD", "MEMBER"] : (user.id === state.profile.id ? [user.role] : ["MOD", "MEMBER"]);
-      roleSel.innerHTML = allowedRoles.map((r) => `<option value="${r}">${r}</option>`).join("");
-      roleSel.value = user.role;
-      roleSel.disabled = myRole !== "DEV" && user.id === state.profile.id;
+      const av = $("editUserAvatar");
+      if (user.avatar_url) {
+        av.innerHTML = `<img src="${esc(user.avatar_url)}" alt="${esc(user.display_name || user.username)}" />`;
+      } else {
+        av.textContent = ((user.display_name || user.username || "U").charAt(0) || "U").toUpperCase();
+      }
+      $("editUserName").textContent = user.display_name || user.username;
+      $("editUserBadge").innerHTML = roleBadgeHtml(user.role);
+      $("editUserSub").textContent = `#${user.uid} · @${user.username}${user.email ? ` · ${user.email}` : ""}`;
 
-      $("editLevel").value = user.level;
-      $("editXpHint").textContent = `Total XP disinkronkan: ${calcXpForLevel(user.level).toLocaleString("id-ID")} XP`;
-
+      $("editRole").value = String(user.role || "MEMBER").toUpperCase();
       $("editUid").value = user.uid;
-      $("editUid").disabled = myRole !== "DEV";
-      $("editUidHint").textContent = myRole === "DEV" ? "Unik di seluruh akun" : "Khusus Developer";
+      $("editLevel").value = user.level;
+      $("editCurrentXpTag").textContent = `XP saat ini: ${formatNum(user.total_xp)} XP`;
+      updateEditLevelHint();
 
       $("editHideLb").checked = Boolean(user.hide_from_leaderboard);
+      const isSelf = state.profile && user.id === state.profile.id;
       $("editIsBanned").checked = Boolean(user.is_banned);
-      $("editIsBanned").disabled = user.id === state.profile.id;
+      $("editIsBanned").disabled = isSelf;
+      $("editBanHint").textContent = isSelf
+        ? "Tidak dapat memban akun Anda sendiri."
+        : "Blokir kirim chat & sembunyikan otomatis dari leaderboard.";
       $("editBanReason").value = user.ban_reason || "";
       $("banReasonWrap").classList.toggle("hidden", !user.is_banned);
 
       $("editModal").classList.remove("hidden");
+    }
+
+    function updateEditLevelHint() {
+      if (!state.editingUser) return;
+      const lv = Math.max(1, Math.min(999, parseInt($("editLevel").value, 10) || state.editingUser.level));
+      if (lv === Number(state.editingUser.level)) {
+        $("editXpHint").textContent = `Level tidak berubah — XP tetap dipertahankan (${formatNum(state.editingUser.total_xp)} XP).`;
+      } else {
+        $("editXpHint").textContent = `Level berubah ke Lv.${lv} — Total XP akan diset ke ${formatNum(calcXpForLevel(lv))} XP.`;
+      }
     }
 
     function closeEditModal() {
@@ -1136,39 +2167,50 @@
       $("editModal").classList.add("hidden");
     }
 
-    async function loadChat() {
+    /* Bug D Fix: Smart chat polling (signature check + preserve scroll position) */
+    async function loadChat({ fromPoll = false } = {}) {
       try {
         const rows = await apiFetch(
-          `/rest/v1/chat_messages?room=eq.${encodeURIComponent(state.activeRoom)}&order=id.desc&limit=50`
+          `/rest/v1/chat_messages?room=eq.${encodeURIComponent(state.activeRoom)}&order=id.desc&limit=60`
         );
         const list = Array.isArray(rows) ? rows.reverse() : [];
-        const stream = $("chatStream");
-        if (!list.length) {
-          stream.innerHTML = '<div style="color:var(--muted); text-align:center; padding:32px;">Belum ada pesan di room ini.</div>';
+        const sig = `${state.activeRoom}|` + list.map((m) => `${m.id}:${m.author_role}:${m.author_name}:${m.content?.length || 0}:${m.image_url || ""}`).join(",");
+
+        if (fromPoll && sig === state.lastChatSignature) {
           return;
         }
+
+        const stream = $("chatStream");
+        const wasNearBottom = (stream.scrollHeight - stream.scrollTop - stream.clientHeight) < 88;
+        const prevScrollTop = stream.scrollTop;
+        const isNewContent = sig !== state.lastChatSignature;
+        state.lastChatSignature = sig;
+
+        if (!list.length) {
+          stream.innerHTML = '<div class="empty-state">Belum ada pesan di room ini.</div>';
+          $("chatJumpBtn").classList.add("hidden");
+          return;
+        }
+
         stream.innerHTML = list.map((m) => {
-          const av = m.author_avatar
-            ? `<img src="${esc(m.author_avatar)}" alt="${esc(m.author_name)}" />`
-            : esc((m.author_name || "A").charAt(0).toUpperCase());
           const replyHtml = m.reply_to_id
             ? `<div class="chat-reply"><strong>${esc(m.reply_author || "Pengguna")}:</strong> ${esc(m.reply_preview || "[Pesan]")}</div>`
             : "";
           const animeHtml = m.anime_id && m.anime_title
             ? `<div class="chat-anime">
-                ${m.anime_poster ? `<img src="${esc(m.anime_poster)}" alt="${esc(m.anime_title)}" />` : ""}
+                ${m.anime_poster ? `<img src="${esc(m.anime_poster)}" alt="${esc(m.anime_title)}" loading="lazy" />` : ""}
                 <div>
-                  <div style="font-size:10px; font-weight:800; color:var(--accent);">TAG ANIME</div>
+                  <div style="font-size:10px; font-weight:800; color:var(--dev-gold); letter-spacing:0.05em;">TAG ANIME</div>
                   <div style="font-size:13px; font-weight:700;">${esc(m.anime_title)}</div>
-                  ${m.anime_rating ? `<div style="font-size:11px; color:var(--gold);">★ ${Number(m.anime_rating).toFixed(1)}</div>` : ""}
+                  ${m.anime_rating ? `<div style="font-size:11px; color:var(--dev-gold);">★ ${Number(m.anime_rating).toFixed(1)}</div>` : ""}
                 </div>
               </div>`
             : "";
           const photoHtml = m.image_url
-            ? `<img class="chat-photo" src="${esc(m.image_url)}" data-lightbox="${esc(m.image_url)}" alt="Foto lampiran" />`
+            ? `<img class="chat-photo" src="${esc(m.image_url)}" data-lightbox="${esc(m.image_url)}" alt="Foto lampiran" loading="lazy" />`
             : "";
           const stickerHtml = m.sticker_url
-            ? `<img style="width:76px; height:76px; border-radius:10px; margin-top:6px; object-fit:contain;" src="${esc(m.sticker_url)}" alt="Stiker" />`
+            ? `<img style="width:74px; height:74px; border-radius:10px; margin-top:6px; object-fit:contain;" src="${esc(m.sticker_url)}" alt="Stiker" loading="lazy" />`
             : "";
           const delBtn = canDeleteChat(m)
             ? `<button class="btn btn-sm btn-danger" data-del-id="${m.id}" type="button">Hapus</button>`
@@ -1176,13 +2218,13 @@
 
           return `
             <div class="chat-item">
-              <div class="avatar">${av}</div>
+              ${avatarHtml(m.author_avatar, m.author_name || "A")}
               <div class="chat-body">
                 ${replyHtml}
                 <div class="chat-meta">
-                  <span class="chat-name" style="color:${esc(m.name_color || '#f8c4da')}">${esc(m.author_name)}</span>
+                  <span class="chat-name" style="color:${esc(m.name_color || "#f3f5f8")}">${esc(m.author_name || "Pengguna")}</span>
                   ${roleBadgeHtml(m.author_role)}
-                  ${m.author_uid > 0 ? `<span class="mono" style="color:var(--muted);">#${m.author_uid}</span>` : ""}
+                  ${m.author_uid > 0 ? `<span class="mono" style="font-size:11px; color:var(--muted);">#${m.author_uid}</span>` : ""}
                   <span class="mono" style="font-size:10.5px; color:var(--muted);">Lv.${m.author_level}</span>
                   <span class="chat-time">${formatWib(m.created_at)}</span>
                 </div>
@@ -1191,7 +2233,7 @@
                 ${stickerHtml}
                 ${m.content ? `<div class="chat-text">${esc(m.content)}</div>` : ""}
               </div>
-              <div style="display:flex; align-items:flex-start;">${delBtn}</div>
+              <div style="flex-shrink:0;">${delBtn}</div>
             </div>
           `;
         }).join("");
@@ -1199,11 +2241,23 @@
         stream.querySelectorAll("[data-del-id]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const id = Number(btn.dataset.delId);
-            if (!confirm("Hapus pesan ini secara permanen?")) return;
+            const msgObj = list.find((x) => Number(x.id) === id);
+            const snippet = msgObj
+              ? `${msgObj.author_name} (${msgObj.author_role}): ${msgObj.content || (msgObj.image_url ? "[Foto]" : msgObj.anime_title ? `[Tag: ${msgObj.anime_title}]` : "[Lampiran]")}`
+              : `ID Pesan #${id}`;
+            const ok = await openConfirmModal({
+              title: "Hapus Pesan Public Chat",
+              message: "Pesan ini akan dihapus permanen untuk semua pengguna.",
+              preview: snippet,
+              confirmText: "Hapus Permanen",
+              danger: true
+            });
+            if (!ok) return;
             try {
               await rpc("delete_chat_message", { p_message_id: id });
               showToast("Pesan berhasil dihapus.");
-              await Promise.all([loadChat(), loadStats()]);
+              state.lastChatSignature = "";
+              await Promise.all([loadChat({ fromPoll: false }), loadStats()]);
             } catch (err) {
               showToast(err.message, true);
             }
@@ -1217,17 +2271,29 @@
           });
         });
 
-        stream.scrollTop = stream.scrollHeight;
+        if (state.forceChatScrollNext || wasNearBottom) {
+          stream.scrollTop = stream.scrollHeight;
+          state.forceChatScrollNext = false;
+          $("chatJumpBtn").classList.add("hidden");
+        } else {
+          stream.scrollTop = prevScrollTop;
+          if (fromPoll && isNewContent) {
+            $("chatJumpBtn").classList.remove("hidden");
+          }
+        }
       } catch (err) {
-        showToast(err.message, true);
+        if (!fromPoll) showToast(err.message, true);
       }
     }
 
     function startChatPolling() {
       stopChatPolling();
       state.chatTimer = setInterval(() => {
-        if ($("autoRefreshChat").checked && !$("tabChatPanel").classList.contains("hidden")) {
-          loadChat();
+        const auto = $("autoRefreshChat").checked;
+        $("liveDot").classList.toggle("paused", !auto);
+        $("liveLabel").textContent = auto ? "Auto 5s" : "Dijeda";
+        if (auto && state.activeTab === "chat" && state.session) {
+          loadChat({ fromPoll: true });
         }
       }, 5000);
     }
@@ -1239,7 +2305,38 @@
       }
     }
 
-    // Event bindings
+    function clearPendingPhoto() {
+      if (state.pendingPreviewUrl) {
+        URL.revokeObjectURL(state.pendingPreviewUrl);
+        state.pendingPreviewUrl = null;
+      }
+      state.pendingFile = null;
+      $("chatPhotoInput").value = "";
+      $("chatPhotoPreview").classList.add("hidden");
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      $("tabUsersBtn").classList.toggle("active", tab === "users");
+      $("tabUsersBtn").setAttribute("aria-selected", String(tab === "users"));
+      $("tabLeaderboardBtn").classList.toggle("active", tab === "leaderboard");
+      $("tabLeaderboardBtn").setAttribute("aria-selected", String(tab === "leaderboard"));
+      $("tabChatBtn").classList.toggle("active", tab === "chat");
+      $("tabChatBtn").setAttribute("aria-selected", String(tab === "chat"));
+
+      $("tabUsersPanel").classList.toggle("hidden", tab !== "users");
+      $("tabLeaderboardPanel").classList.toggle("hidden", tab !== "leaderboard");
+      $("tabChatPanel").classList.toggle("hidden", tab !== "chat");
+
+      if (tab === "leaderboard") {
+        Promise.all([loadLeaderboard(), loadAllProfilesForLists()]);
+      } else if (tab === "chat") {
+        state.forceChatScrollNext = true;
+        loadChat({ fromPoll: false });
+      }
+    }
+
+    /* EVENT BINDINGS */
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       state.url = $("cfgUrl").value.trim().replace(/\/+$/, "") || DEFAULT_SUPABASE_URL;
@@ -1249,7 +2346,7 @@
 
       const btn = $("loginBtn");
       btn.disabled = true;
-      btn.textContent = "Memverifikasi...";
+      btn.textContent = "Memverifikasi Developer...";
       $("authError").classList.add("hidden");
 
       try {
@@ -1262,7 +2359,9 @@
           })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error_description || data.msg || data.message || "Email atau kata sandi salah.");
+        if (!res.ok) {
+          throw new Error(data.error_description || data.msg || data.message || "Email atau kata sandi salah.");
+        }
         saveSession({
           access_token: data.access_token,
           refresh_token: data.refresh_token,
@@ -1271,45 +2370,33 @@
         });
         await bootAuthenticated();
       } catch (err) {
-        showAuthView(err.message);
+        forceLogout(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Masuk ke Dashboard";
+        btn.textContent = "Masuk sebagai Developer";
       }
     });
 
     $("logoutBtn").addEventListener("click", () => {
-      saveSession(null);
-      state.profile = null;
-      showAuthView();
+      forceLogout();
     });
 
     $("refreshAllBtn").addEventListener("click", async () => {
-      await Promise.all([loadStats(), loadUsers(), loadChat()]);
-      showToast("Data diperbarui.");
+      const tasks = [loadStats(), loadUsers(), loadAllProfilesForLists(), loadLeaderboard()];
+      if (state.activeTab === "chat") tasks.push(loadChat({ fromPoll: false }));
+      await Promise.all(tasks);
+      showToast("Semua data diperbarui.");
     });
 
-    $("tabUsersBtn").addEventListener("click", () => {
-      $("tabUsersBtn").classList.add("active");
-      $("tabChatBtn").classList.remove("active");
-      $("tabUsersPanel").classList.remove("hidden");
-      $("tabChatPanel").classList.add("hidden");
-    });
-
-    $("tabChatBtn").addEventListener("click", () => {
-      $("tabChatBtn").classList.add("active");
-      $("tabUsersBtn").classList.remove("active");
-      $("tabChatPanel").classList.remove("hidden");
-      $("tabUsersPanel").classList.add("hidden");
-      loadChat();
-    });
+    $("tabUsersBtn").addEventListener("click", () => switchTab("users"));
+    $("tabLeaderboardBtn").addEventListener("click", () => switchTab("leaderboard"));
+    $("tabChatBtn").addEventListener("click", () => switchTab("chat"));
 
     let searchDebounce = null;
     $("userSearchInput").addEventListener("input", () => {
       clearTimeout(searchDebounce);
-      searchDebounce = setTimeout(loadUsers, 250);
+      searchDebounce = setTimeout(loadUsers, 260);
     });
-
     $("statusFilterSelect").addEventListener("change", renderUsers);
 
     $("roleFilterGroup").querySelectorAll(".filter-pill").forEach((pill) => {
@@ -1321,16 +2408,48 @@
       });
     });
 
+    $("lbScopeGroup").querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        $("lbScopeGroup").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.lbScope = pill.dataset.scope;
+        loadLeaderboard();
+      });
+    });
+    $("refreshLbBtn").addEventListener("click", () => Promise.all([loadLeaderboard(), loadAllProfilesForLists()]));
+
     $("roomFilterGroup").querySelectorAll(".filter-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         $("roomFilterGroup").querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
         state.activeRoom = pill.dataset.room;
-        loadChat();
+        state.lastChatSignature = "";
+        state.forceChatScrollNext = true;
+        loadChat({ fromPoll: false });
       });
     });
 
-    $("refreshChatBtn").addEventListener("click", loadChat);
+    $("autoRefreshChat").addEventListener("change", () => {
+      const auto = $("autoRefreshChat").checked;
+      $("liveDot").classList.toggle("paused", !auto);
+      $("liveLabel").textContent = auto ? "Auto 5s" : "Dijeda";
+    });
+    $("refreshChatBtn").addEventListener("click", () => {
+      state.lastChatSignature = "";
+      loadChat({ fromPoll: false });
+    });
+
+    $("chatStream").addEventListener("scroll", () => {
+      const s = $("chatStream");
+      if (s.scrollHeight - s.scrollTop - s.clientHeight < 88) {
+        $("chatJumpBtn").classList.add("hidden");
+      }
+    });
+    $("chatJumpBtn").addEventListener("click", () => {
+      const s = $("chatStream");
+      s.scrollTop = s.scrollHeight;
+      $("chatJumpBtn").classList.add("hidden");
+    });
 
     $("chatPhotoInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -1340,17 +2459,14 @@
         e.target.value = "";
         return;
       }
+      if (state.pendingPreviewUrl) URL.revokeObjectURL(state.pendingPreviewUrl);
       state.pendingFile = file;
-      $("chatPhotoPreviewImg").src = URL.createObjectURL(file);
+      state.pendingPreviewUrl = URL.createObjectURL(file);
+      $("chatPhotoPreviewImg").src = state.pendingPreviewUrl;
       $("chatPhotoPreviewName").textContent = file.name;
       $("chatPhotoPreview").classList.remove("hidden");
     });
-
-    $("chatPhotoClearBtn").addEventListener("click", () => {
-      state.pendingFile = null;
-      $("chatPhotoInput").value = "";
-      $("chatPhotoPreview").classList.add("hidden");
-    });
+    $("chatPhotoClearBtn").addEventListener("click", clearPendingPhoto);
 
     $("chatSendForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1360,11 +2476,17 @@
       const btn = $("chatSendBtn");
       btn.disabled = true;
       try {
+        const okSession = await refreshSessionIfNeeded(false);
+        if (!okSession) {
+          forceLogout("Sesi login Anda berakhir. Silakan login kembali.");
+          return;
+        }
+
         let imageUrl = null;
         if (state.pendingFile) {
-          const ext = (state.pendingFile.name.split(".").pop() || "jpg").toLowerCase();
+          const ext = (state.pendingFile.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
           const path = `${state.profile.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-          const upRes = await fetch(`${state.url}/storage/v1/object/chat-media/${path}`, {
+          const upRes = await fetch(`${state.url.replace(/\/+$/, "")}/storage/v1/object/chat-media/${path}`, {
             method: "POST",
             headers: {
               apikey: state.anonKey,
@@ -1378,7 +2500,7 @@
             const errTxt = await upRes.text();
             throw new Error(`Upload foto gagal: ${errTxt}`);
           }
-          imageUrl = `${state.url}/storage/v1/object/public/chat-media/${path}`;
+          imageUrl = `${state.url.replace(/\/+$/, "")}/storage/v1/object/public/chat-media/${path}`;
         }
 
         const payload = {
@@ -1395,11 +2517,11 @@
         });
 
         $("chatMessageInput").value = "";
-        state.pendingFile = null;
-        $("chatPhotoInput").value = "";
-        $("chatPhotoPreview").classList.add("hidden");
-        showToast("Pesan terkirim.");
-        await Promise.all([loadChat(), loadStats()]);
+        clearPendingPhoto();
+        showToast("Pesan terkirim ke Public Chat.");
+        state.lastChatSignature = "";
+        state.forceChatScrollNext = true;
+        await Promise.all([loadChat({ fromPoll: false }), loadStats()]);
       } catch (err) {
         showToast(err.message, true);
       } finally {
@@ -1407,40 +2529,56 @@
       }
     });
 
-    $("editLevel").addEventListener("input", () => {
-      $("editXpHint").textContent = `Total XP disinkronkan: ${calcXpForLevel($("editLevel").value).toLocaleString("id-ID")} XP`;
-    });
+    /* Edit Modal Events */
+    $("editLevel").addEventListener("input", updateEditLevelHint);
     $("editIsBanned").addEventListener("change", () => {
       $("banReasonWrap").classList.toggle("hidden", !$("editIsBanned").checked);
     });
     $("closeEditModal").addEventListener("click", closeEditModal);
     $("cancelEditBtn").addEventListener("click", closeEditModal);
-    $("lightboxModal").addEventListener("click", () => $("lightboxModal").classList.add("hidden"));
+    $("editModal").addEventListener("click", (e) => {
+      if (e.target === $("editModal")) closeEditModal();
+    });
 
     $("editAccountForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.editingUser) return;
+      const target = state.editingUser;
       const btn = $("saveEditBtn");
       btn.disabled = true;
       $("editError").classList.add("hidden");
 
       try {
-        const myRole = String(state.profile.role || "").toUpperCase();
         const params = {
-          p_target_user_id: state.editingUser.id,
+          p_target_user_id: target.id,
           p_role: $("editRole").value,
-          p_level: parseInt($("editLevel").value, 10),
           p_is_banned: $("editIsBanned").checked,
           p_ban_reason: $("editBanReason").value.trim(),
           p_hide_from_leaderboard: $("editHideLb").checked
         };
-        if (myRole === "DEV") {
-          params.p_uid = parseInt($("editUid").value, 10);
+
+        const parsedUid = parseInt($("editUid").value, 10);
+        if (!Number.isNaN(parsedUid) && parsedUid !== Number(target.uid)) {
+          params.p_uid = parsedUid;
         }
+
+        /* Bug A Fix: ONLY pass p_level if user actually changed it (preserves partial XP) */
+        const parsedLevel = parseInt($("editLevel").value, 10);
+        if (!Number.isNaN(parsedLevel) && parsedLevel !== Number(target.level)) {
+          params.p_level = parsedLevel;
+        }
+
         await rpc("staff_update_account", params);
         closeEditModal();
         showToast("Perubahan akun berhasil disimpan.");
-        await Promise.all([loadUsers(), loadStats(), loadChat()]);
+
+        /* Bug B Fix: immediately refresh own profile & topbar if editing self */
+        const stillDev = await syncOwnProfileIfNeeded(target.id);
+        if (!stillDev) return;
+
+        state.lastChatSignature = "";
+        await Promise.all([loadUsers(), loadStats(), loadAllProfilesForLists(), loadLeaderboard()]);
+        if (state.activeTab === "chat") await loadChat({ fromPoll: false });
       } catch (err) {
         $("editError").textContent = err.message;
         $("editError").classList.remove("hidden");
@@ -1449,19 +2587,41 @@
       }
     });
 
-    // Boot
+    /* Confirm Modal Events */
+    $("closeConfirmModal").addEventListener("click", () => closeConfirmModal(false));
+    $("confirmCancelBtn").addEventListener("click", () => closeConfirmModal(false));
+    $("confirmOkBtn").addEventListener("click", () => closeConfirmModal(true));
+    $("confirmModal").addEventListener("click", (e) => {
+      if (e.target === $("confirmModal")) closeConfirmModal(false);
+    });
+
+    /* Lightbox & Escape Key */
+    $("lightboxModal").addEventListener("click", () => $("lightboxModal").classList.add("hidden"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!$("lightboxModal").classList.contains("hidden")) {
+        $("lightboxModal").classList.add("hidden");
+      } else if (!$("confirmModal").classList.contains("hidden")) {
+        closeConfirmModal(false);
+      } else if (!$("editModal").classList.contains("hidden")) {
+        closeEditModal();
+      }
+    });
+
+    /* BOOT */
     (async () => {
       $("cfgUrl").value = state.url;
       $("cfgAnon").value = state.anonKey;
       try {
-        const saved = localStorage.getItem(SESSION_KEY);
+        const saved = localStorage.getItem(SESSION_KEY) || localStorage.getItem(LEGACY_SESSION_KEY);
         if (saved) {
           state.session = JSON.parse(saved);
+          localStorage.removeItem(LEGACY_SESSION_KEY);
           await bootAuthenticated();
           return;
         }
       } catch (err) {
-        showAuthView(err.message);
+        forceLogout(err.message);
         return;
       }
       showAuthView();
