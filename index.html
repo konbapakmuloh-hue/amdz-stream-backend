@@ -2200,7 +2200,7 @@
             ? `<div class="chat-anime">
                 ${m.anime_poster ? `<img src="${esc(m.anime_poster)}" alt="${esc(m.anime_title)}" loading="lazy" />` : ""}
                 <div>
-                  <span style="display:inline-block; padding:1px 6px; border-radius:4px; background:rgba(245,183,76,0.16); font-size:10px; font-weight:800; color:var(--dev-gold); letter-spacing:0.06em; margin-bottom:2px;">ANIME</span>
+                  <div style="font-size:10px; font-weight:800; color:var(--dev-gold); letter-spacing:0.05em;">TAG ANIME</div>
                   <div style="font-size:13px; font-weight:700;">${esc(m.anime_title)}</div>
                   ${m.anime_rating ? `<div style="font-size:11px; color:var(--dev-gold);">★ ${Number(m.anime_rating).toFixed(1)}</div>` : ""}
                 </div>
