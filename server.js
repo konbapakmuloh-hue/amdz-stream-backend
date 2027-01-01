@@ -6,7 +6,20 @@ const path = require('path');
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '64kb' }));
+app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+});
+
+function isValidParam(val) {
+    if (typeof val !== 'string') return false;
+    const trimmed = val.trim();
+    return trimmed.length > 0 && trimmed.length <= 200 && !/[\x00-\x1F\x7F]/.test(trimmed);
+}
 
 // Serve Staff Control Center dashboard (index.html)
 const DASHBOARD_HTML = path.join(__dirname, 'index.html');
@@ -129,8 +142,11 @@ app.get('/api/anime', async (req, res) => {
 
 // Anime detail matching AnimeApiService.getAnimeDetail()
 app.get('/api/anime/:id', async (req, res) => {
+    if (!isValidParam(req.params.id)) {
+        return res.status(400).json({ status: 'error', message: 'Parameter ID anime tidak valid' });
+    }
     try {
-        const animeId = String(req.params.id || '').trim();
+        const animeId = req.params.id.trim();
         const catalog = await fetchCatalogFromSupabase();
         const found = catalog.find((a) => a.id === animeId);
         if (!found) {
@@ -148,8 +164,11 @@ app.get('/api/anime/:id', async (req, res) => {
 
 // Episode sources matching AnimeApiService.getEpisodeSources()
 app.get('/api/episode/:id/sources', async (req, res) => {
+    if (!isValidParam(req.params.id)) {
+        return res.status(400).json({ status: 'error', message: 'Parameter ID episode tidak valid' });
+    }
     try {
-        const episodeId = String(req.params.id || '').trim();
+        const episodeId = req.params.id.trim();
         if (!isSupabaseConfigured) {
             return res.status(503).json({
                 status: 'error',
@@ -197,8 +216,15 @@ app.get('/api/stream/:episodeId', async (req, res) => {
         });
     }
 
+    if (!isValidParam(req.params.episodeId)) {
+        return res.status(400).json({
+            status: 'error',
+            message: 'Parameter episodeId tidak valid.'
+        });
+    }
+
     try {
-        const { episodeId } = req.params;
+        const episodeId = req.params.episodeId.trim();
 
         // 1. Ambil Hash URL dari Anidesu
         const responseUrl = await httpClient.get(`https://api.anidesu.id/episodes/${encodeURIComponent(episodeId)}/url?quality=720p`, {
@@ -209,12 +235,15 @@ app.get('/api/stream/:episodeId', async (req, res) => {
             }
         });
 
-        const { url, iv } = responseUrl.data.data.mirror;
+        const mirror = responseUrl && responseUrl.data && responseUrl.data.data && responseUrl.data.data.mirror;
+        if (!mirror || !mirror.url || !mirror.iv) {
+            return res.status(502).json({ status: 'error', message: 'Respons mirror tidak valid' });
+        }
 
         // 2. Resolve Hash ke Link Direct
         const responseResolve = await httpClient.post('https://api.anidesu.id/episodes/mirror-resolved', {
-            url,
-            iv
+            url: mirror.url,
+            iv: mirror.iv
         }, {
             headers: {
                 authorization: AUTH_TOKEN,
@@ -223,10 +252,15 @@ app.get('/api/stream/:episodeId', async (req, res) => {
             }
         });
 
+        const streamUrl = responseResolve && responseResolve.data && responseResolve.data.data && responseResolve.data.data.url;
+        if (!streamUrl) {
+            return res.status(502).json({ status: 'error', message: 'URL stream tidak ditemukan' });
+        }
+
         // 3. Kirim Hasil ke Frontend
         return res.json({
             status: 'success',
-            stream_url: responseResolve.data.data.url
+            stream_url: streamUrl
         });
     } catch (error) {
         console.error('Error /api/stream:', error.message);

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none';" />
   <title>AmdzStream — Developer Control Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1619,7 +1621,15 @@
     };
 
     const state = {
-      url: localStorage.getItem("amdz_supa_url") || DEFAULT_SUPABASE_URL,
+      url: (() => {
+        const raw = localStorage.getItem("amdz_supa_url") || DEFAULT_SUPABASE_URL;
+        try {
+          const u = new URL(raw);
+          return u.protocol === "https:" ? `${u.origin}${u.pathname}`.replace(/\/+$/, "") : DEFAULT_SUPABASE_URL;
+        } catch {
+          return DEFAULT_SUPABASE_URL;
+        }
+      })(),
       anonKey: localStorage.getItem("amdz_supa_anon") || DEFAULT_SUPABASE_ANON_KEY,
       session: null,
       profile: null,
@@ -1649,6 +1659,34 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function safeHexColor(raw, fallback = "#f3f5f8") {
+      const s = String(raw ?? "").trim();
+      return /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(s) ? s : fallback;
+    }
+
+    function safeHttpUrl(raw) {
+      const s = String(raw ?? "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        return u.protocol === "https:" ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function safeSupabaseUrl(raw) {
+      const s = String(raw ?? "").trim().replace(/\/+$/, "");
+      if (!s) return DEFAULT_SUPABASE_URL;
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "https:") return "";
+        return `${u.origin}${u.pathname}`.replace(/\/+$/, "");
+      } catch {
+        return "";
+      }
     }
 
     function showToast(msg, isError = false) {
@@ -1702,8 +1740,9 @@
 
     function avatarHtml(url, name, extraClass = "") {
       const initial = esc((name || "U").trim().charAt(0).toUpperCase() || "U");
-      if (url) {
-        return `<div class="avatar ${extraClass}"><img src="${esc(url)}" alt="${esc(name || "Avatar")}" loading="lazy" /></div>`;
+      const cleanUrl = safeHttpUrl(url);
+      if (cleanUrl) {
+        return `<div class="avatar ${extraClass}"><img src="${esc(cleanUrl)}" alt="${esc(name || "Avatar")}" loading="lazy" /></div>`;
       }
       return `<div class="avatar ${extraClass}">${initial}</div>`;
     }
@@ -1724,11 +1763,12 @@
 
     function saveSession(session) {
       state.session = session;
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(LEGACY_SESSION_KEY);
       if (session) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
       } else {
-        localStorage.removeItem(SESSION_KEY);
-        localStorage.removeItem(LEGACY_SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
       }
     }
 
@@ -1761,8 +1801,9 @@
       const p = state.profile;
       if (!p) return;
       const av = $("meAvatar");
-      if (p.avatar_url) {
-        av.innerHTML = `<img src="${esc(p.avatar_url)}" alt="${esc(p.display_name || p.username)}" />`;
+      const cleanAvatar = safeHttpUrl(p.avatar_url);
+      if (cleanAvatar) {
+        av.innerHTML = `<img src="${esc(cleanAvatar)}" alt="${esc(p.display_name || p.username)}" />`;
       } else {
         av.textContent = ((p.display_name || p.username || "D").charAt(0) || "D").toUpperCase();
       }
@@ -2198,7 +2239,7 @@
             ${avatarHtml(row.avatar_url, row.display_name || row.username)}
             <div class="lb-body">
               <div class="lb-name-row">
-                <strong style="color:${esc(row.name_color || "#f3f5f8")}">${esc(row.display_name || row.username)}</strong>
+                <strong style="color:${safeHexColor(row.name_color, "#f3f5f8")}">${esc(row.display_name || row.username)}</strong>
                 ${roleBadgeHtml(row.role)}
                 <span class="mono" style="font-size:11px; color:var(--muted);">#${row.uid}</span>
               </div>
@@ -2298,8 +2339,9 @@
       $("editError").classList.add("hidden");
 
       const av = $("editUserAvatar");
-      if (user.avatar_url) {
-        av.innerHTML = `<img src="${esc(user.avatar_url)}" alt="${esc(user.display_name || user.username)}" />`;
+      const cleanEditAvatar = safeHttpUrl(user.avatar_url);
+      if (cleanEditAvatar) {
+        av.innerHTML = `<img src="${esc(cleanEditAvatar)}" alt="${esc(user.display_name || user.username)}" />`;
       } else {
         av.textContent = ((user.display_name || user.username || "U").charAt(0) || "U").toUpperCase();
       }
@@ -2375,9 +2417,10 @@
           const replyHtml = m.reply_to_id
             ? `<div class="chat-reply"><strong>${esc(m.reply_author || "Pengguna")}:</strong> ${esc(m.reply_preview || "[Pesan]")}</div>`
             : "";
+          const posterUrl = safeHttpUrl(m.anime_poster);
           const animeHtml = m.anime_id && m.anime_title
             ? `<div class="chat-anime">
-                ${m.anime_poster ? `<img src="${esc(m.anime_poster)}" alt="${esc(m.anime_title)}" loading="lazy" />` : ""}
+                ${posterUrl ? `<img src="${esc(posterUrl)}" alt="${esc(m.anime_title)}" loading="lazy" />` : ""}
                 <div>
                   <span style="display:inline-block; padding:1px 6px; border-radius:4px; background:rgba(245,183,76,0.16); font-size:10px; font-weight:800; color:var(--dev-gold); letter-spacing:0.06em; margin-bottom:2px;">ANIME</span>
                   <div style="font-size:13px; font-weight:700;">${esc(m.anime_title)}</div>
@@ -2385,14 +2428,16 @@
                 </div>
               </div>`
             : "";
-          const photoHtml = m.image_url
-            ? `<img class="chat-photo" src="${esc(m.image_url)}" data-lightbox="${esc(m.image_url)}" alt="Foto lampiran" loading="lazy" />`
+          const photoUrl = safeHttpUrl(m.image_url);
+          const photoHtml = photoUrl
+            ? `<img class="chat-photo" src="${esc(photoUrl)}" data-lightbox="${esc(photoUrl)}" alt="Foto lampiran" loading="lazy" />`
             : "";
-          const stickerHtml = m.sticker_url
-            ? `<img style="width:74px; height:74px; border-radius:10px; margin-top:6px; object-fit:contain;" src="${esc(m.sticker_url)}" alt="Stiker" loading="lazy" />`
+          const stickerUrl = safeHttpUrl(m.sticker_url);
+          const stickerHtml = stickerUrl
+            ? `<img style="width:74px; height:74px; border-radius:10px; margin-top:6px; object-fit:contain;" src="${esc(stickerUrl)}" alt="Stiker" loading="lazy" />`
             : "";
           const delBtn = canDeleteChat(m)
-            ? `<button class="btn btn-sm btn-danger" data-del-id="${m.id}" type="button">Hapus</button>`
+            ? `<button class="btn btn-sm btn-danger" data-del-id="${Number(m.id)}" type="button">Hapus</button>`
             : "";
 
           return `
@@ -2401,7 +2446,7 @@
               <div class="chat-body">
                 ${replyHtml}
                 <div class="chat-meta">
-                  <span class="chat-name" style="color:${esc(m.name_color || "#f3f5f8")}">${esc(m.author_name || "Pengguna")}</span>
+                  <span class="chat-name" style="color:${safeHexColor(m.name_color, "#f3f5f8")}">${esc(m.author_name || "Pengguna")}</span>
                   ${roleBadgeHtml(m.author_role)}
                   ${m.author_uid > 0 ? `<span class="mono" style="font-size:11px; color:var(--muted);">#${m.author_uid}</span>` : ""}
                   <span class="mono" style="font-size:10.5px; color:var(--muted);">Lv.${formatNum(m.author_level)}</span>
@@ -2445,7 +2490,9 @@
 
         stream.querySelectorAll("[data-lightbox]").forEach((img) => {
           img.addEventListener("click", () => {
-            $("lightboxImg").src = img.dataset.lightbox;
+            const safeUrl = safeHttpUrl(img.dataset.lightbox);
+            if (!safeUrl) return;
+            $("lightboxImg").src = safeUrl;
             $("lightboxModal").classList.remove("hidden");
           });
         });
@@ -2594,7 +2641,14 @@
     /* EVENT BINDINGS */
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      state.url = $("cfgUrl").value.trim().replace(/\/+$/, "") || DEFAULT_SUPABASE_URL;
+      const rawCfgUrl = $("cfgUrl").value.trim();
+      const validatedUrl = safeSupabaseUrl(rawCfgUrl);
+      if (rawCfgUrl && !validatedUrl) {
+        $("authError").textContent = "Supabase URL harus menggunakan protokol https://.";
+        $("authError").classList.remove("hidden");
+        return;
+      }
+      state.url = validatedUrl || DEFAULT_SUPABASE_URL;
       state.anonKey = $("cfgAnon").value.trim() || DEFAULT_SUPABASE_ANON_KEY;
       localStorage.setItem("amdz_supa_url", state.url);
       localStorage.setItem("amdz_supa_anon", state.anonKey);
@@ -2923,11 +2977,12 @@
     (async () => {
       $("cfgUrl").value = state.url;
       $("cfgAnon").value = state.anonKey;
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(LEGACY_SESSION_KEY);
       try {
-        const saved = localStorage.getItem(SESSION_KEY) || localStorage.getItem(LEGACY_SESSION_KEY);
+        const saved = sessionStorage.getItem(SESSION_KEY);
         if (saved) {
           state.session = JSON.parse(saved);
-          localStorage.removeItem(LEGACY_SESSION_KEY);
           await bootAuthenticated();
           return;
         }
